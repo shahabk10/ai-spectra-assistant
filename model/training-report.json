@@ -1,0 +1,75 @@
+{
+  "IR": {
+    "heldout_accuracy": 0.9881,
+    "classes": [
+      "Primary amide (benzamide-like)",
+      "Ketone",
+      "Ester",
+      "Alcohol",
+      "Carboxylic acid",
+      "Amine",
+      "Nitrile",
+      "Aromatic hydrocarbon"
+    ],
+    "top_confusions": {
+      "Ester -> Ketone": 7,
+      "Carboxylic acid -> Ketone": 4,
+      "Primary amide (benzamide-like) -> Aromatic hydrocarbon": 2,
+      "Ester -> Alcohol": 2,
+      "Alcohol -> Nitrile": 1
+    }
+  },
+  "1H": {
+    "heldout_accuracy": 0.9807,
+    "classes": [
+      "Primary amide (benzamide-like)",
+      "Ester",
+      "Alcohol (ethanol-like)",
+      "Ketone (acetone-like)",
+      "Carboxylic acid",
+      "Amine",
+      "Aromatic hydrocarbon"
+    ],
+    "top_confusions": {
+      "Ester -> Ketone (acetone-like)": 9,
+      "Aromatic hydrocarbon -> Ketone (acetone-like)": 6,
+      "Amine -> Alcohol (ethanol-like)": 3,
+      "Alcohol (ethanol-like) -> Ketone (acetone-like)": 2,
+      "Alcohol (ethanol-like) -> Ester": 1
+    }
+  },
+  "13C": {
+    "heldout_accuracy": 0.9808,
+    "classes": [
+      "Primary amide (benzamide-like)",
+      "Ester",
+      "Ketone",
+      "Alcohol (ethanol-like)",
+      "Carboxylic acid",
+      "Aromatic hydrocarbon"
+    ],
+    "top_confusions": {
+      "Aromatic hydrocarbon -> Primary amide (benzamide-like)": 13,
+      "Ester -> Alcohol (ethanol-like)": 5,
+      "Ester -> Carboxylic acid": 1,
+      "Alcohol (ethanol-like) -> Ketone": 1,
+      "Alcohol (ethanol-like) -> Ester": 1
+    }
+  },
+  "XRD": {
+    "heldout_accuracy": 0.9958,
+    "classes": [
+      "Cubic oxide (spinel-like)",
+      "Layered hydroxide",
+      "FCC metal",
+      "Tetragonal oxide (anatase-like)",
+      "Hexagonal (wurtzite-like)",
+      "Monoclinic oxide"
+    ],
+    "top_confusions": {
+      "Cubic oxide (spinel-like) -> Hexagonal (wurtzite-like)": 2,
+      "Monoclinic oxide -> Hexagonal (wurtzite-like)": 2,
+      "Monoclinic oxide -> Tetragonal oxide (anatase-like)": 1
+    }
+  }
+}

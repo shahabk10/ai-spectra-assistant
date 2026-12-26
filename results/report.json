@@ -1,0 +1,95 @@
+{
+  "NMR": {
+    "true": "Aromatic ester-like",
+    "predicted": "Aromatic ester-like",
+    "confidence": 100.0,
+    "peaks": [
+      {
+        "position": 2.396,
+        "height": 0.968,
+        "assignment": "Ar-CH3"
+      },
+      {
+        "position": 3.897,
+        "height": 0.566,
+        "assignment": "OCH3"
+      },
+      {
+        "position": 7.344,
+        "height": 0.806,
+        "assignment": "Ar-H"
+      },
+      {
+        "position": 8.064,
+        "height": 0.647,
+        "assignment": "Ar-H ortho"
+      }
+    ],
+    "precision": 1.0,
+    "recall": 1.0,
+    "seconds_incl_training": 0.66,
+    "heldout_accuracy_pct": 100.0
+  },
+  "IR": {
+    "true": "Ketone-like",
+    "predicted": "Ketone-like",
+    "confidence": 93.7,
+    "peaks": [
+      {
+        "position": 1355.265,
+        "height": 0.547,
+        "assignment": "CH3 bend"
+      },
+      {
+        "position": 1731.37,
+        "height": 0.633,
+        "assignment": "C=O stretch"
+      },
+      {
+        "position": 2944.707,
+        "height": 0.81,
+        "assignment": "C-H stretch"
+      }
+    ],
+    "precision": 1.0,
+    "recall": 1.0,
+    "seconds_incl_training": 1.13,
+    "heldout_accuracy_pct": 86.7
+  },
+  "XRD": {
+    "true": "Cubic oxide-like",
+    "predicted": "Cubic oxide-like",
+    "confidence": 100.0,
+    "peaks": [
+      {
+        "position": 30.158,
+        "height": 0.823,
+        "assignment": "(220)"
+      },
+      {
+        "position": 35.585,
+        "height": 0.665,
+        "assignment": "(311)"
+      },
+      {
+        "position": 43.088,
+        "height": 0.568,
+        "assignment": "(400)"
+      },
+      {
+        "position": 56.992,
+        "height": 0.993,
+        "assignment": "(511)"
+      },
+      {
+        "position": 62.594,
+        "height": 0.879,
+        "assignment": "(440)"
+      }
+    ],
+    "precision": 1.0,
+    "recall": 1.0,
+    "seconds_incl_training": 0.95,
+    "heldout_accuracy_pct": 100.0
+  }
+}

@@ -3,9 +3,9 @@
 **Trained machine learning for inorganic & analytical chemistry spectra —
 IR, ¹H NMR, ¹³C NMR and XRD.**
 
-Upload a spectrum (PDF, PPTX, CSV or TXT), ask **one specific question** —
+Upload a spectrum (PDF, PPTX, CSV, TXT, CIF or spectrum image), ask **one specific question** —
 *find the peaks, identify the functional groups, identify the compound,
-explain the structure, estimate purity* — and get only that answer, with a
+match against the reference database, explain the structure, estimate purity* — and get only that answer, with a
 labelled graph, a results table, and an optional 1–2 page PDF report you
 choose to download.
 
@@ -47,7 +47,12 @@ These are honest real-data screening numbers, not synthetic-demo numbers.
 Functional-group / crystal-system ID from peaks alone is hard on complex real
 samples; confirm with a second technique.
 
-| Modality | Held-out accuracy | Classes |
+### Older synthetic-template model v2 — held-out accuracy (synthetic spectra only)
+
+These numbers are from the earlier synthetic-template model and are **not**
+real-lab accuracy; the v3 real-data numbers above supersede them.
+
+| Modality | Synthetic held-out accuracy | Classes |
 |---|---|---|
 | IR | **98.8%** | primary amide, ketone, ester, alcohol, carboxylic acid, amine, nitrile, aromatic |
 | ¹H NMR | **98.1%** | primary amide, ester, alcohol, ketone, carboxylic acid, amine, aromatic |
@@ -72,7 +77,7 @@ spectrum (estimate) — the same analysis, faster and more consistent.
 ## How it works
 
 ```
-Spectrum file (PDF / PPTX / CSV / TXT) + your specific question
+Spectrum file (PDF / PPTX / CSV / TXT / CIF / image) + your specific question
       │
       ▼
 Parse ──────────────── extract numeric spectrum data
@@ -115,29 +120,33 @@ Or open `index.html` in a browser — no install, no server. Sample data:
 
 ### Web frontend (SpectraAI Analytics)
 
-A single self-contained page (trained model weights embedded, zero
-dependencies, works offline): colourful gradient UI with a card per modality
-(IR / ¹H / ¹³C / XRD), drag-and-drop **PDF / PPTX / CSV / TXT** upload or
-pasted peak data, question chips (peaks only · functional groups · compound
-ID · structure · purity · assignments) so you get **only the answer you
-asked for**, a labelled canvas spectrum graph, results tables with intensity
-bars, confidence bars, a purity gauge, copy-summary / peaks-CSV export, and
-an **optional** clean 1–2 page PDF report (print) — offered after each
-analysis, never forced. All analysis runs locally in the browser; files are
-never uploaded.
+A single page (trained model weights embedded): colourful gradient UI with a
+card per modality (IR / ¹H / ¹³C / XRD), drag-and-drop **PDF / PPTX / CSV /
+TXT / CIF / spectrum-image** upload or pasted peak data, question chips
+(peaks only · functional groups · compound ID · database match · structure ·
+purity · assignments) so you get **only the answer you asked for**, a labelled
+canvas spectrum graph, results tables with intensity bars, confidence bars, a
+purity gauge, written-peak text / copy-summary / peaks-CSV export, and an
+**optional** clean 1–2 page PDF report (print) — offered after each analysis,
+never forced. Compound identification uses the reference database
+search-match whenever it matches strongly (always for written document peaks,
+whose heights are unknown/equal) and the trained ML model otherwise. Analysis
+runs locally in the browser and files are never uploaded; only the PDF.js /
+OCR engines load once from a CDN for PDF/image reading.
 
 ## Project structure
 
 ```
 ai-spectra-assistant/
 ├── index.html                     # shareable web frontend (SpectraAI Analytics)
-├── web/index.html                 # same frontend, web/ copy
+├── web/index.html                 # same frontend, web/ copy (kept identical)
 ├── demo.py                        # end-to-end demo + benchmark
 ├── make_video.py                  # demo-video builder from real results
 ├── src/spectra_assistant/
 │   ├── generator.py               # synthetic NMR/IR/XRD + ground truth
 │   ├── analysis.py                # baseline, peaks, assignment, classifier
-│   └── model_v2.py                # trained softmax models per modality
+│   └── model_v2.py                # older synthetic-template softmax models
+├── src/train_real_data.py         # v3 real-data training (NIST/NMRShiftDB2/opXRD)
 ├── model/
 │   ├── model.json                 # trained weights
 │   └── training-report.json       # held-out accuracy per modality
@@ -151,14 +160,17 @@ ai-spectra-assistant/
 
 ## Honesty note
 
-Real instrument files are not bundled, so training/demo data are
-**physically shaped synthetic spectra** (Lorentzian NMR lines, Gaussian IR
-bands, pseudo-Voigt XRD reflections) with baseline drift, noise and peak
-jitter. Because every true peak position is known, accuracy can be
-*measured* — but synthetic-data accuracy is **not** a real-lab claim. The
-pipeline is the real system: feed it CSV/JCAMP lab data and the same code
-analyses it; retrain on labelled real spectra for production use. Treat
-outputs as a research aid, not expert confirmation for unknown samples.
+The **web model (v3)** is trained on real measured public spectra (NIST IR,
+NMRShiftDB2 NMR, opXRD XRD) with the held-out accuracies reported above —
+screening numbers, not expert confirmation. Compound identification is
+database-search-match-first when a reference matches strongly, because ML
+alone can misidentify some patterns (e.g. benzamide-like ¹H/¹³C, written
+document peak ranges); a known-answer file (name + analysis in the file) is
+not a blind test — test on unknown raw spectra with no answer in the file.
+The **Python demo pipeline** (`demo.py`, `generator.py`) still uses physically
+shaped synthetic spectra with known ground truth to measure peak detection;
+its synthetic accuracy is not a real-lab claim. Treat all outputs as a
+research aid and confirm identification with a second technique.
 
 ## Author
 

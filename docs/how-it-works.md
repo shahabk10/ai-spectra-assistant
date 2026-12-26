@@ -1,4 +1,9 @@
-# How it works
+# How it works (Python demo pipeline)
+
+This page describes the Python synthetic-demo pipeline. The web app
+(`index.html` / `web/index.html`) uses the v3 model trained on real measured
+spectra plus reference database search-match for compound identification;
+see the README honesty note.
 
 1. **Baseline correction** removes instrument drift (rolling minimum +
    Savitzky-Golay smoothing).

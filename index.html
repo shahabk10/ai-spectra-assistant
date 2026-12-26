@@ -1,188 +1,962 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SpectraAI Analytics — trained ML for IR, NMR & XRD</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpectraAI Analytics — Trained ML for IR, NMR &amp; XRD | Nexora AI</title><link rel="canonical" href="https://nexoraailabs.netlify.app/spectra/"><meta property="og:type" content="website"><meta property="og:site_name" content="Nexora AI"><meta property="og:title" content="SpectraAI Analytics — Trained ML for IR, NMR &amp; XRD | Nexora AI"><meta property="og:description" content="Upload an IR, 1H NMR, 13C NMR or XRD spectrum (PDF, PPTX, CSV), ask one specific question, and get only that answer — peaks, functional groups, compound ID, structure or purity — from a trained ML model running privately on your device."><meta property="og:url" content="https://nexoraailabs.netlify.app/spectra/"><meta property="og:image" content="https://nexoraailabs.netlify.app/assets/logo.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SpectraAI Analytics — Trained ML for IR, NMR &amp; XRD | Nexora AI"><meta name="twitter:description" content="Upload an IR, 1H NMR, 13C NMR or XRD spectrum (PDF, PPTX, CSV), ask one specific question, and get only that answer — peaks, functional groups, compound ID, structure or purity — from a trained ML model running privately on your device."><meta name="twitter:image" content="https://nexoraailabs.netlify.app/assets/logo.png">
+<meta name="description" content="Upload an IR, 1H NMR, 13C NMR or XRD spectrum (PDF, PPTX, CSV), ask one specific question, and get only that answer — peaks, functional groups, compound ID, structure or purity — from a trained ML model running privately on your device.">
 <style>
-:root{--b:#0b5fff;--ink:#14213d;--mut:#5b6b82;--bg:#f4f7fc;--card:#fff;--line:#dbe4f2}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(120deg,#071a3d,#0b5fff);color:#fff;padding:26px 18px}header h1{margin:0;font-size:30px}header p{opacity:.92;max-width:900px;line-height:1.5}
-main{max-width:980px;margin:auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #0b5fff14}
-label{font-weight:700;display:block;margin:12px 0 6px}textarea,input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
-button{background:var(--b);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}button.ghost{background:#e8efff;color:var(--b)}
-.chip{display:inline-block;background:#e8efff;color:#0847bd;border-radius:999px;padding:7px 12px;margin:4px 4px 0 0;cursor:pointer;font-size:14px}
-table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}th{background:#eef3ff}
-.small{color:var(--mut);font-size:14px;line-height:1.5}.big{font-size:22px;font-weight:800}canvas{width:100%;height:280px;background:#fbfcff;border:1px solid var(--line);border-radius:12px}
-.badge{display:inline-block;background:#e6f7ee;color:#087443;padding:4px 10px;border-radius:999px;font-weight:700}
-@media print{header,.noprint{display:none!important}body{background:#fff}main{padding:0}.card{box-shadow:none;border:0} @page{margin:14mm}}
+:root{
+ --ink:#101a33;--mut:#5a6a8a;--line:#e2e8f6;--bg:#f3f6ff;--card:#fff;
+ --blue:#0b5fff;--indigo:#5b3df5;--violet:#9333ea;--pink:#ec4899;--teal:#0d9488;--cyan:#0891b2;--amber:#d97706;--coral:#f43f5e;--green:#059669;
+ --grad:linear-gradient(92deg,#0b5fff,#5b3df5 38%,#9333ea 62%,#ec4899);
+ --shadow:0 10px 34px rgba(27,45,110,.10);--shadow2:0 18px 48px rgba(27,45,110,.16);--r:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+ background:radial-gradient(900px 480px at 8% -5%,#dbeafe 0,transparent 60%),radial-gradient(820px 460px at 96% 2%,#fae8ff 0,transparent 58%),radial-gradient(700px 500px at 50% 108%,#ccfbf1 0,transparent 60%),var(--bg)}
+a{color:var(--blue)}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px;border-radius:8px}
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(7,17,46,.94);backdrop-filter:blur(10px);color:#fff}
+.topbar-in{max-width:1220px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 18px}
+.logo{font-weight:900;font-size:22px;letter-spacing:-1.5px;color:#5ea2ff;line-height:1}
+.logo b{color:#fff;font-weight:900}
+.brand{font-weight:800;font-size:15px}.brand span{display:block;font-weight:500;font-size:11.5px;color:#a9bde8;letter-spacing:.04em}
+.topbar .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);color:#dbe7ff;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:#34d399;display:inline-block;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(118deg,#071a3d 0%,#0b3aa8 34%,#5b3df5 66%,#9333ea 86%,#c026d3 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(560px 300px at 85% 10%,rgba(236,72,153,.45),transparent 65%),radial-gradient(520px 320px at 8% 95%,rgba(13,148,136,.5),transparent 65%)}
+.hero-in{position:relative;max-width:1220px;margin:auto;padding:44px 18px 40px}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{margin:16px 0 10px;font-size:clamp(34px,5.4vw,58px);line-height:1.04;letter-spacing:-.02em;max-width:820px}
+.hero h1 .hl{background:linear-gradient(90deg,#7dd3fc,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin:0;max-width:760px;font-size:clamp(15.5px,2vw,18.5px);line-height:1.6;color:#e3ebff}
+.hero p.lead b{color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);border-radius:16px;padding:10px 16px;min-width:128px}
+.stat b{display:block;font-size:22px;letter-spacing:-.01em}
+.stat span{font-size:12px;color:#c9d8ff;font-weight:600;letter-spacing:.03em}
+.hero-wave{display:block;width:100%;height:74px;margin-top:26px;opacity:.95}
+.wave-path{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 3.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.wave-path{animation:none;stroke-dashoffset:0}}
+/* ---------- layout ---------- */
+main{max-width:1220px;margin:auto;padding:26px 18px 10px}
+.grid{display:grid;grid-template-columns:minmax(360px,470px) 1fr;gap:22px;align-items:start}
+@media(max-width:940px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.card h2{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+.card h3{margin:20px 0 10px;font-size:17px}
+.sub{color:var(--mut);font-size:14px;line-height:1.55;margin:0}
+.step{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-weight:800;font-size:15px}
+.step:first-of-type{margin-top:16px}
+.step i{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13.5px;background:var(--grad);box-shadow:0 6px 16px rgba(91,61,245,.35)}
+textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:15px;background:#fbfcff;resize:vertical;transition:border-color .15s,box-shadow .15s}
+textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(11,95,255,.13);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;color:#33436b;transition:.15s}
+.chip:hover{transform:translateY(-1px);border-color:#b9ccff;box-shadow:0 6px 16px rgba(27,45,110,.10)}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent}
+.drop{border:2px dashed #b9ccff;background:linear-gradient(180deg,#f4f8ff,#fbf7ff);border-radius:16px;padding:20px 16px;text-align:center;transition:.15s;cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--indigo);background:#eef2ff;transform:translateY(-1px)}
+.drop .ic{font-size:30px;line-height:1}
+.drop b{display:block;margin:8px 0 3px;font-size:15.5px}
+.drop span{color:var(--mut);font-size:13px}
+.drop .fname{display:none;margin-top:10px;background:#e6f7ee;color:#087443;border-radius:999px;padding:5px 13px;font-weight:700;font-size:13px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:12.5px;font-weight:700;letter-spacing:.06em;margin:14px 0 10px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.sample{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 12px;text-align:left;font-weight:700;font-size:13.5px;display:flex;gap:9px;align-items:center;transition:.15s}
+.sample:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(27,45,110,.12)}
+.sample small{display:block;font-weight:500;color:var(--mut);font-size:12px;margin-top:1px}
+.dot{flex:none;width:12px;height:12px;border-radius:50%}
+.mods{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media(max-width:520px){.mods{grid-template-columns:repeat(3,1fr)}.samples{grid-template-columns:1fr}}
+.mod{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 6px;font-weight:800;font-size:14px;color:#33436b;transition:.15s}
+.mod small{display:block;font-weight:600;font-size:11px;color:var(--mut);margin-top:2px}
+.mod:hover{transform:translateY(-1px)}
+.mod.on{color:#fff;border-color:transparent;box-shadow:0 10px 22px rgba(27,45,110,.22)}
+.mod.on small{color:rgba(255,255,255,.85)}
+.mod[data-m="auto"].on{background:linear-gradient(135deg,#334155,#0b5fff)}
+.mod[data-m="IR"].on{background:linear-gradient(135deg,#f43f5e,#f97316)}
+.mod[data-m="1H"].on{background:linear-gradient(135deg,#7c3aed,#ec4899)}
+.mod[data-m="13C"].on{background:linear-gradient(135deg,#0d9488,#0891b2)}
+.mod[data-m="XRD"].on{background:linear-gradient(135deg,#d97706,#eab308)}
+.analyse{width:100%;margin-top:22px;border:0;border-radius:16px;padding:16px;font-size:17.5px;font-weight:800;color:#fff;background:var(--grad);background-size:160% 100%;box-shadow:0 14px 30px rgba(91,61,245,.35);transition:.2s}
+.analyse:hover{background-position:90% 0;transform:translateY(-1px);box-shadow:0 18px 36px rgba(91,61,245,.42)}
+.analyse:active{transform:none}
+.status{min-height:22px;margin:12px 2px 0;font-size:14px;color:var(--mut);line-height:1.5}
+.status.err{color:#be123c;font-weight:600}.status.ok{color:#087443;font-weight:600}
+.privacy{display:flex;gap:9px;margin-top:14px;background:#f0fdf7;border:1px solid #bbf0d4;color:#14532d;border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.5}
+/* ---------- results ---------- */
+#outCard{position:sticky;top:66px}
+@media(max-width:940px){#outCard{position:static}}
+.placeholder{text-align:center;padding:26px 8px 8px}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:7px;height:120px;margin:8px auto 18px}
+.bars i{width:17px;border-radius:7px 7px 3px 3px;display:block;animation:rise 1.6s ease-in-out infinite alternate}
+@keyframes rise{from{transform:scaleY(.82)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.bars i{animation:none}}
+.asklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;text-align:left}
+@media(max-width:560px){.asklist{grid-template-columns:1fr}}
+.ask{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#33436b;background:#fbfcff}
+.ask b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.rep-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;color:#fff}
+.badge.soft{background:#eef2ff;color:#3730a3}
+.badge.green{background:#e6f7ee;color:#087443}
+.qline{font-size:14.5px;color:var(--mut);line-height:1.55;margin:4px 0 14px}
+.qline b{color:var(--ink)}
+canvas#cv{width:100%;height:300px;display:block;background:linear-gradient(180deg,#fdfdff,#f6f9ff);border:1px solid var(--line);border-radius:16px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--mut);margin:8px 2px 2px;font-weight:600}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.answer{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.answer h3{margin:0 0 12px;font-size:18px}
+.big{font-size:clamp(22px,3.4vw,30px);font-weight:900;letter-spacing:-.02em;line-height:1.2;margin:2px 0 6px}
+.conf{display:inline-block;vertical-align:middle;margin-left:8px;background:#e6f7ee;color:#087443;border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;background:linear-gradient(90deg,#eef2ff,#fdf2f8);color:#33436b;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;padding:9px 10px;border-bottom:2px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid #edf1fa;vertical-align:middle}
+tr:hover td{background:#f8faff}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.ibar{display:flex;align-items:center;gap:9px;min-width:110px}
+.ibar .track{flex:1;height:8px;background:#e8edf9;border-radius:99px;overflow:hidden}
+.ibar .fill{height:100%;border-radius:99px}
+.cbar{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+.cbar .nm{flex:0 0 46%;font-weight:600}
+.cbar .track{flex:1;height:13px;background:#e8edf9;border-radius:99px;overflow:hidden}
+.cbar .fill{height:100%;border-radius:99px;transition:width .7s ease}
+.cbar .pc{flex:0 0 52px;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:560px){.gcards{grid-template-columns:1fr}}
+.gcard{border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:14px;padding:13px 15px;background:linear-gradient(180deg,#fff,#fbfcff)}
+.gcard b{display:block;font-size:15px;margin-bottom:3px}
+.gcard span{color:var(--mut);font-size:13px;line-height:1.5}
+.purity-wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.gauge{position:relative;flex:none;width:158px;height:158px;border-radius:50%;display:grid;place-items:center}
+.gauge:before{content:"";position:absolute;inset:15px;background:#fff;border-radius:50%;box-shadow:inset 0 2px 10px rgba(27,45,110,.10)}
+.gauge div{position:relative;text-align:center}
+.gauge b{font-size:36px;letter-spacing:-.02em;display:block;line-height:1}
+.gauge span{font-size:11.5px;font-weight:700;color:var(--mut);letter-spacing:.07em;text-transform:uppercase}
+.note{background:#fffbeb;border:1px solid #fde68a;color:#713f12;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.6;margin-top:14px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;font-weight:700;font-size:14px;color:#24335c;transition:.15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(27,45,110,.12)}
+.btn.primary{background:var(--grad);color:#fff;border-color:transparent}
+.pdfask{margin-top:16px;border:1.5px dashed #c4b5fd;background:linear-gradient(90deg,#f5f3ff,#fdf2f8);border-radius:16px;padding:15px 17px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pdfask b{font-size:15px}.pdfask .sp{flex:1}
+/* ---------- below fold ---------- */
+.section{margin-top:24px}
+.section>h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.modgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+@media(max-width:940px){.modgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.modgrid{grid-template-columns:1fr}}
+.modcard{border-radius:var(--r);padding:20px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.modcard:after{content:"";position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.16)}
+.modcard h3{margin:0 0 4px;font-size:20px}.modcard p{margin:0;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.92)}
+.modcard .acc{margin-top:14px;display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px}
+.mc-ir{background:linear-gradient(140deg,#be123c,#f43f5e 55%,#f97316)}
+.mc-1h{background:linear-gradient(140deg,#5b21b6,#9333ea 55%,#ec4899)}
+.mc-13c{background:linear-gradient(140deg,#065f46,#0d9488 55%,#0891b2)}
+.mc-xrd{background:linear-gradient(140deg,#92400e,#d97706 55%,#eab308)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+@media(max-width:820px){.how{grid-template-columns:1fr}}
+.how .card{padding:20px}.how .n{font-size:30px;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.how h3{margin:6px 0 6px;font-size:16.5px}
+details{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 17px;margin-top:10px}
+summary{font-weight:700;cursor:pointer;font-size:15px}
+details p{color:var(--mut);font-size:14px;line-height:1.65;margin:9px 0 2px}
+footer{margin-top:34px;background:#07112e;color:#a9bde8}
+.foot-in{max-width:1220px;margin:auto;padding:26px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13.5px;line-height:1.6}
+.foot-in b{color:#fff}.foot-in .sp{flex:1}
+/* elegant footer v21 */
+footer.site-footer{margin-top:40px;background:linear-gradient(180deg,#0a1638,#07112e);color:#a9bde8;border-top:1px solid rgba(147,197,253,.18)}
+.site-footer .foot-wrap{max-width:1220px;margin:auto;padding:26px 20px 20px}
+.site-footer .foot-top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:flex-start;justify-content:space-between}
+.site-footer .foot-brand{font-size:13.5px;line-height:1.55;color:#93a9d6;max-width:520px}
+.site-footer .foot-brand b{color:#fff;font-size:14.5px;font-weight:700;letter-spacing:.01em}
+.site-footer .foot-brand .sep{color:#5f7bb3;margin:0 2px}
+.site-footer .foot-note{font-size:11.5px;line-height:1.65;color:#7f96c4;max-width:360px;text-align:right}
+.site-footer .foot-bottom{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;margin-top:20px;padding-top:14px;border-top:1px solid rgba(148,163,184,.20);font-size:11.5px;line-height:1.6;letter-spacing:.02em;color:#8fa3c4}
+.site-footer .foot-bottom .who{color:#e8eefc;font-weight:600}
+@media(max-width:640px){.site-footer .foot-note{text-align:left}.site-footer .foot-bottom{justify-content:center;text-align:center}.site-footer .foot-top{justify-content:center;text-align:center}.site-footer .foot-brand{margin:auto}}
+
+.print-only{display:none}
+/* ---------- print: optional 1–2 page PDF report ---------- */
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff}
+ .topbar,.hero,.noprint,footer,.section{display:none!important}
+ main{padding:0;max-width:none}.grid{display:block}
+ .card{box-shadow:none;border:0;padding:0}
+ #outCard{position:static}
+ .print-only{display:block}
+ .print-head{border-bottom:3px solid #5b3df5;padding-bottom:8px;margin-bottom:12px}
+ .print-head b{font-size:20px}.print-head span{display:block;color:#444;font-size:12px;margin-top:2px}
+ canvas#cv{height:210px}
+ table{font-size:11.5px}th,td{padding:4.5px 7px}
+ .big{font-size:21px}.answer{margin-top:10px;padding-top:10px}
+ .gcards{gap:7px}.gcard{padding:8px 11px}
+ .gauge{width:118px;height:118px}.gauge b{font-size:27px}
+}
+.peaktext{background:#0f1b33;color:#dbeafe;padding:14px;border-radius:12px;overflow:auto;font-size:12.5px;line-height:1.55;white-space:pre}
 </style></head><body>
-<header><h1>SpectraAI Analytics</h1><p>A <b>trained machine-learning model</b> for inorganic &amp; analytical chemistry — not a general chatbot. It measures your IR, <sup>1</sup>H NMR, <sup>13</sup>C NMR or XRD peaks and answers <b>only the specific question you ask</b>. Your file never leaves your device.</p></header>
+
+<div class="topbar noprint"><div class="topbar-in">
+ <div class="logo">n<b>ai</b></div>
+ <div class="brand">SpectraAI Analytics<span>by Nexora AI</span></div>
+ <div class="sp"></div>
+ <span class="pill"><i></i>Private — runs on your device</span>
+</div></div>
+
+<header class="hero noprint"><div class="hero-in">
+ <span class="eyebrow">Trained ML · IR · ¹H NMR · ¹³C NMR · XRD</span>
+ <h1>Ask your spectrum <span class="hl">one specific question.</span><br>Get only that answer.</h1>
+ <p class="lead">SpectraAI is a <b>trained machine-learning model</b> for inorganic &amp; analytical chemistry — not a general chatbot. Upload your spectrum, ask for <b>peaks only, functional groups, compound ID, structure or purity</b>, and it measures your actual peaks and answers exactly what you asked. Your file never leaves your device.</p>
+ <div class="stats">
+  <div class="stat"><b>81.8%</b><span>IR · real held-out</span></div>
+  <div class="stat"><b>36.4%</b><span>¹H NMR · real held-out</span></div>
+  <div class="stat"><b>68.7%</b><span>¹³C NMR · real held-out</span></div>
+  <div class="stat"><b>37.4%</b><span>XRD · real held-out</span></div>
+  <div class="stat"><b>PDF · PPTX · CSV</b><span>upload formats</span></div>
+ </div>
+ <svg class="hero-wave" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".45" stop-color="#c4b5fd"/><stop offset=".75" stop-color="#f9a8d4"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs>
+  <path class="wave-path" fill="none" stroke="url(#wg)" stroke-width="3" stroke-linejoin="round" d="M0,72 L120,72 L150,30 L180,72 L300,72 L330,14 L360,72 L470,72 L495,44 L520,72 L640,72 L675,8 L710,72 L820,72 L845,38 L870,72 L980,72 L1005,24 L1030,72 L1200,72"/>
+ </svg>
+</div></header>
+
 <main>
-<section class="card noprint">
-<label>1) Your specific question</label>
-<textarea id="q" rows="2" placeholder="e.g. Only find the IR peaks">Only find the peaks</textarea>
-<div>
-<span class="chip" onclick="setQ('Only find the peaks')">Only peaks</span>
-<span class="chip" onclick="setQ('Which functional groups are present?')">Functional groups</span>
-<span class="chip" onclick="setQ('Identify the compound')">Compound ID</span>
-<span class="chip" onclick="setQ('Explain the structure / fragments')">Structure</span>
-<span class="chip" onclick="setQ('Estimate the purity')">Purity</span>
-<span class="chip" onclick="setQ('Assign every peak')">Assignments</span>
+<div class="grid">
+ <!-- ================= INPUT ================= -->
+ <section class="card noprint" aria-label="Analysis input">
+  <h2>Analyse a spectrum</h2>
+  <p class="sub">Three quick steps. You will get <b>only</b> the answer to your question — nothing extra.</p>
+
+  <div class="step"><i>1</i>Your specific question</div>
+  <label class="sub" for="q" style="display:none">Your specific question</label>
+  <textarea id="q" rows="2" placeholder="e.g. Only find the IR peaks">Only find the peaks</textarea>
+  <div class="chips" id="qchips">
+   <button type="button" class="chip" data-q="Only find the peaks">Only peaks</button>
+   <button type="button" class="chip" data-q="Which functional groups are present?">Functional groups</button>
+   <button type="button" class="chip" data-q="Identify the compound">Compound ID</button>
+   <button type="button" class="chip" data-q="Explain the structure / fragments">Structure</button>
+   <button type="button" class="chip" data-q="Estimate the purity">Purity</button>
+   <button type="button" class="chip" data-q="Assign every peak">Assignments</button>
+   <button type="button" class="chip" data-q="Match against the reference database">Database match</button>
+   <button type="button" class="chip" data-q="Give me the written peak data as text">Written peaks (text)</button>
+  </div>
+
+  <div class="step"><i>2</i>Upload or paste your spectrum</div>
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="Upload PDF, PPTX, CSV, TXT, XY, CIF or spectrum image file">
+   <div class="ic" aria-hidden="true">📂</div>
+   <b>Drop your file here, or tap to browse</b>
+   <span>PDF · PPTX · CSV · TXT · XY · <b>CIF (XRD)</b> · spectrum image — read locally, never uploaded</span><br><span>XRD phase ID: upload a CIF reference + paste your measured 2θ peaks to match them</span><br>
+   <span class="fname" id="fname"></span>
+  </div>
+  <input type="file" id="file" accept=".pdf,.pptx,.csv,.txt,.tsv,.xy,.xye,.dat,.cif,.jdx,.dx,.png,.jpg,.jpeg,.webp" hidden>
+  <div class="or">OR PASTE PEAK / SPECTRUM DATA</div>
+  <textarea id="data" rows="5" placeholder="Written peak data — one peak per line:  position, height&#10;3369, 0.90&#10;1661, 1.00&#10;…or paste a two-column spectrum (CSV / XY). For XRD: 2θ, intensity per line."></textarea>
+  <div class="samples">
+   <button type="button" class="sample" data-sample="IR"><span class="dot" style="background:#f43f5e"></span><span>Benzamide IR<small>sample spectrum</small></span></button>
+   <button type="button" class="sample" data-sample="1H"><span class="dot" style="background:#9333ea"></span><span>Benzamide ¹H NMR<small>sample spectrum</small></span></button>
+   <button type="button" class="sample" data-sample="13C"><span class="dot" style="background:#0d9488"></span><span>Benzamide ¹³C NMR<small>sample spectrum</small></span></button>
+   <button type="button" class="sample" data-sample="XRD"><span class="dot" style="background:#d97706"></span><span>Cubic oxide XRD<small>sample spectrum</small></span></button>
+  </div>
+
+  <div class="step"><i>3</i>Spectrum type</div>
+  <div class="mods" id="mods" role="group" aria-label="Spectrum type">
+   <button type="button" class="mod on" data-m="auto" aria-pressed="true">Auto<small>detect for me</small></button>
+   <button type="button" class="mod" data-m="IR" aria-pressed="false">IR<small>cm⁻¹</small></button>
+   <button type="button" class="mod" data-m="1H" aria-pressed="false">¹H NMR<small>ppm</small></button>
+   <button type="button" class="mod" data-m="13C" aria-pressed="false">¹³C NMR<small>ppm</small></button>
+   <button type="button" class="mod" data-m="XRD" aria-pressed="false">XRD<small>° 2θ</small></button>
+  </div>
+
+  <button class="analyse" id="go" type="button">Analyse — answer my question →</button>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div class="privacy"><span aria-hidden="true">🔒</span><span><b>Private by design.</b> The trained model is embedded in this page and your file is read only in your browser — nothing is sent to a server.</span></div>
+ </section>
+
+ <!-- ================= RESULTS ================= -->
+ <section class="card" id="outCard" aria-label="Result">
+  <div class="print-only print-head"><b>SpectraAI Analytics — Report</b><span id="printMeta">Nexora AI · trained ML for IR / ¹H NMR / ¹³C NMR / XRD</span></div>
+  <div id="out">
+   <div class="placeholder">
+    <div class="bars" aria-hidden="true">
+     <i style="height:38px;background:#38bdf8"></i><i style="height:78px;background:#818cf8;animation-delay:.15s"></i><i style="height:52px;background:#a78bfa;animation-delay:.3s"></i><i style="height:112px;background:#e879f9;animation-delay:.45s"></i><i style="height:64px;background:#fb7185;animation-delay:.6s"></i><i style="height:92px;background:#fbbf24;animation-delay:.75s"></i><i style="height:44px;background:#34d399;animation-delay:.9s"></i>
+    </div>
+    <h2>Your answer will appear here</h2>
+    <p class="sub" style="max-width:520px;margin:6px auto 0">Pick a question, add a spectrum — or tap a sample — and press <b>Analyse</b>. You get a labelled graph, a clear table, and only the answer you asked for.</p>
+    <div class="asklist">
+     <div class="ask"><b>🔍 “Only find the peaks”</b>Peak positions &amp; heights, nothing else.</div>
+     <div class="ask"><b>🧪 “Which functional groups?”</b>Groups present, with the evidence band for each.</div>
+     <div class="ask"><b>🏷️ “Identify the compound”</b>ID by reference database search-match when it matches strongly (always for written document peaks); trained ML model otherwise.</div>
+     <div class="ask"><b>✨ “Estimate the purity”</b>Screening purity estimate from assigned peak intensity.</div>
+    </div>
+   </div>
+  </div>
+ </section>
 </div>
-<label>2) Upload PDF / PPTX / CSV / TXT — or paste peak / spectrum data</label>
-<input type="file" id="file" accept=".pdf,.pptx,.csv,.txt,.tsv">
-<textarea id="data" rows="5" placeholder="Paste peaks (one per line: position, height) or two-column spectrum CSV"></textarea>
-<label>Spectrum type</label>
-<select id="mod"><option value="auto">Auto-detect</option><option>IR</option><option>1H</option><option>13C</option><option>XRD</option></select>
-<div>
-<button onclick="sample('IR')">Sample: benzamide IR</button>
-<button class="ghost" onclick="sample('1H')">Sample: benzamide ¹H</button>
-<button class="ghost" onclick="sample('13C')">Sample: benzamide ¹³C</button>
-<button class="ghost" onclick="sample('XRD')">Sample: cubic oxide XRD</button>
-</div>
-<button style="font-size:17px" onclick="analyse()">Analyse — answer my question</button>
-<p class="small" id="status"></p>
-</section>
-<section class="card" id="out" style="display:none"></section>
-<section class="card noprint"><h3>Why this is different from ChatGPT / Gemini</h3>
-<p class="small">General chatbots guess from text. SpectraAI runs a model <b>trained on peak-pattern features</b> (position + height patterns per modality, with jitter, missing and impurity peaks) and measures your actual peaks locally. Held-out accuracy on synthetic test spectra: IR 98.8%, ¹H 98.1%, ¹³C 98.1%, XRD 99.6%. Real-lab accuracy depends on instrument data quality — treat identification as evidence to confirm, and purity as an estimate, not an assay. Retraining notebook (free GPU) is in the project repo.</p></section>
+
+ <!-- ================= MODALITIES ================= -->
+ <section class="section noprint">
+  <h2>Four trained models, one page</h2>
+  <p class="sub">Each modality is trained on real public measured spectra — NIST Chemistry WebBook IR, NMRShiftDB2 experimental ¹H/¹³C shifts, and opXRD experimental powder patterns (CC BY 4.0). Accuracy is measured on held-out real spectra never used in training; peak jitter/dropout augmentation was applied to training spectra only.</p>
+  <div class="modgrid">
+   <div class="modcard mc-ir"><h3>IR</h3><p>400–4000 cm⁻¹ · amide, ketone, ester, alcohol, acid, amine, nitrile, aromatic — with N–H, C=O, C≡N and fingerprint assignments.</p><span class="acc">81.8% real held-out</span></div>
+   <div class="modcard mc-1h"><h3>¹H NMR</h3><p>0–12 ppm · aromatic, amide NH₂, O–CH, aliphatic and COOH proton patterns for compound &amp; fragment ID.</p><span class="acc">36.4% real held-out</span></div>
+   <div class="modcard mc-13c"><h3>¹³C NMR</h3><p>0–220 ppm · carbonyl, aromatic/alkene and sp³ carbon regions; symmetry clues from signal count.</p><span class="acc">68.7% real held-out</span></div>
+   <div class="modcard mc-xrd"><h3>XRD</h3><p>5–80° 2θ · crystal-system screening (cubic, tetragonal, hexagonal, orthorhombic, monoclinic, trigonal/triclinic) from measured opXRD patterns.</p><span class="acc">37.4% real held-out</span></div>
+  </div>
+ </section>
+
+ <section class="section noprint">
+  <h2>How it works</h2>
+  <div class="how">
+   <div class="card"><div class="n">01</div><h3>Measure</h3><p class="sub">Your PDF / PPTX / CSV is read on your device. Full spectra are peak-picked; peak lists are used directly.</p></div>
+   <div class="card"><div class="n">02</div><h3>Classify</h3><p class="sub">The embedded trained model scores your measured peak pattern against every class for that modality — no text guessing.</p></div>
+   <div class="card"><div class="n">03</div><h3>Answer only that</h3><p class="sub">You see a labelled graph plus just your answer: peaks, groups, ID, structure or purity. A 1–2 page PDF is optional, only if you choose it.</p></div>
+  </div>
+ </section>
+
+ <section class="section noprint">
+  <h2>Honest notes</h2>
+  <details><summary>Why is this different from ChatGPT / Gemini?</summary><p>General chatbots describe spectra from text and can invent peaks. SpectraAI measures your actual peak positions and heights with a model trained for this task, then assigns bands against a chemistry library. It answers the specific question you asked instead of writing a generic essay.</p></details>
+  <details><summary>How accurate is it on real lab data?</summary><p>Trained and tested on real public measured spectra: IR 81.8% (101 NIST spectra, 22 held out), ¹H NMR 36.4% (2,298 NMRShiftDB2 spectra, 572 held out), ¹³C NMR 68.7% (2,156 spectra, 536 held out), XRD crystal-system 37.4% (796 opXRD patterns, 198 held out). Functional-group and crystal-system screening from peaks alone is genuinely hard on complex real samples — treat the top result as evidence to confirm with a second technique, and purity as a screening estimate, not an assay.</p></details>
+  <details><summary>My PDF gave no peaks — why?</summary><p>SpectraAI reads the PDF text layer first; scanned/image PDFs are OCR-read automatically (the PDF/OCR engines download once, so the first scanned file needs a connection). If a spectrum is only a picture with no written peak values, OCR can read axis labels but not invent peaks — export CSV from your instrument software, or paste the written peak values and analyse again.</p></details>
+  <details><summary>How should this be tested properly (blind test)?</summary><p>A sample whose answer is already known — for example a presentation that names the compound and shows its analysis — does <b>not</b> test identification. Proper test: send only the raw spectrum / peak list of an <b>unknown</b> compound (no name, no answer in the file), record SpectraAI's answer, then compare with the known identity. Repeat on several unknowns per technique and report top-1 / top-3 accuracy.</p></details>
+  <details><summary>Database matching &amp; CIF (XRD)</summary><p>“Database match” search-matches your peaks against the embedded reference library (IR/NMR functional-group references; common XRD phases) and shows matched / missing peaks with a score. For XRD phase confirmation, upload a <b>CIF</b> (e.g. from the open Crystallography Open Database, COD): SpectraAI reads the unit cell, simulates the powder pattern (Cu Kα unless the CIF states another wavelength) and matches it against your measured 2θ peaks. The licensed ICDD PDF database is not embedded, so this is screening + CIF confirmation, not a full ICDD search-match. Peak <i>positions</i> from a CIF cell are reliable; simulated <i>intensities</i> are approximate.</p></details>
+  <details><summary>Is my file uploaded anywhere?</summary><p>No. The model weights are embedded in this page and all reading, peak-picking and classification happen in your browser. You can even save this page and use it offline.</p></details>
+ </section>
 </main>
+
+<footer class="noprint site-footer"><div class="foot-wrap">
+ <div class="foot-top">
+  <div class="foot-brand"><b>SpectraAI Analytics</b> <span class="sep">&middot;</span> Nexora AI<br>Trained ML for IR, &#185;H NMR, &#185;&#179;C NMR &amp; XRD &mdash; private, on-device analysis.</div>
+  <div class="foot-note">Results support interpretation &mdash; please confirm identification with a second technique. Purity values are screening estimates.</div>
+ </div>
+ <div class="foot-bottom">
+  <span>Built by <span class="who">Shahab Ullah Khattak</span> &middot; Founder, Nexora AI</span>
+  <span>&copy; 2026 Nexora AI &middot; All rights reserved</span>
+ </div>
+</div></footer>
+
 <script>
-const MODEL={"IR": {"classes": ["Primary amide (benzamide-like)", "Ketone", "Ester", "Alcohol", "Carboxylic acid", "Amine", "Nitrile", "Aromatic hydrocarbon"], "W": [[-0.0017, 0.0195, -0.0098, -0.0059, 0.0003, -0.0004, 0.0029, -0.0049], [-0.0007, 0.0101, -0.0104, -0.0007, 0.0018, 0.0008, 0.0032, -0.004], [-0.0003, -0.0017, 0.0026, -0.0017, -0.0026, 0.0028, 0.004, -0.0031], [-0.0056, 0.0021, 0.0075, -0.0019, -0.0072, 0.0045, -0.0015, 0.0021], [0.2284, -0.1183, -0.091, -0.1395, -0.1533, -0.1895, -0.1491, 0.6122], [0.5114, -0.3223, -0.2339, -0.3575, -0.3883, -0.4953, -0.3971, 1.6831], [0.2188, -0.3047, -0.2205, -0.3271, -0.3702, -0.4579, -0.4014, 1.8631], [0.7869, -0.3365, -0.238, -0.3638, -0.4062, -0.507, -0.3978, 1.4623], [0.4099, -0.1303, -0.0948, -0.1347, -0.1335, -0.1863, -0.1348, 0.4045], [-0.0658, -0.3629, -0.2449, -0.0668, 0.9418, -0.0452, -0.0826, -0.0734], [-0.1608, -0.8017, -0.5643, -0.1584, 2.126, -0.1032, -0.1781, -0.1595], [-0.2015, -0.7961, 0.551, 0.4587, 0.7385, -0.2676, -0.2773, -0.2056], [-0.3686, -1.1207, 2.1272, 1.8283, -0.8586, -0.653, -0.5776, -0.3771], [-0.4886, -1.0042, 1.2702, 1.6179, -0.7674, 0.4864, -0.6624, -0.452], [-0.4476, -0.4259, -0.0508, -0.0954, -0.3491, 2.221, -0.4828, -0.3693], [-0.3127, 0.7988, 0.6627, -0.5614, -0.7825, 0.8487, -0.3789, -0.2748], [-0.4446, 1.0575, 2.0133, -0.6693, -0.3266, -0.5591, -0.6369, -0.4344], [-0.4312, -0.7378, 1.1561, -0.5797, 2.0397, -0.4391, -0.5808, -0.4273], [0.0302, 0.8264, -0.4401, -0.309, 0.9309, -0.3138, -0.3792, -0.3454], [0.8153, 1.7764, -1.2673, -0.1009, 0.3348, -0.64, -0.184, -0.7342], [0.8672, -0.291, -1.2115, 0.5135, 1.1293, -1.0352, 0.473, -0.4453], [0.0812, -0.8248, -0.6763, 0.6428, 0.1746, -0.9602, 0.6044, 0.9581], [0.3081, -0.3792, -0.3094, -0.1328, -0.3899, 0.0376, -0.042, 0.9078], [1.196, -0.594, -0.4298, -0.9908, -0.5577, 1.2644, -0.6443, 0.7563], [1.1857, -0.4084, -0.6079, -1.0229, -0.2694, 1.0996, -0.7083, 0.7317], [1.3144, 0.8619, -0.0078, -0.9727, 0.7343, -0.4064, -0.8677, -0.656], [0.0063, 1.7307, 1.3295, -1.0713, 1.018, -0.987, -1.0597, -0.9665], [-0.3351, 0.615, 1.1359, -0.4933, 0.2343, -0.3913, -0.4521, -0.3134], [-0.015, -0.0507, 0.2447, -0.047, -0.0662, -0.0204, -0.0222, -0.0233], [-0.0008, 0.0036, 0.0021, -0.0017, -0.0019, 0.0044, 0.0038, -0.0095], [-0.0076, -0.0015, -0.0021, 0.0077, 0.0022, -0.0037, 0.0108, -0.0058], [-0.0075, -0.0032, -0.0089, 0.0124, 0.0134, -0.0054, 0.0061, -0.0068], [-0.0011, 0.0095, -0.0102, 0.008, 0.0063, -0.0072, -0.0028, -0.0025], [-0.0047, 0.0186, -0.0101, -0.0021, -0.0073, -0.0015, 0.0047, 0.0024], [-0.0063, 0.0144, -0.0126, -0.0064, -0.013, -0.0024, 0.0303, -0.0041], [-0.0886, -0.1617, -0.1134, -0.2019, -0.1571, -0.1623, 1.042, -0.157], [-0.2207, -0.4462, -0.2693, -0.5167, -0.3877, -0.4185, 2.6598, -0.4007], [-0.1572, -0.3248, -0.1907, -0.3727, -0.2794, -0.3001, 1.908, -0.283], [-0.0367, -0.0718, -0.0434, -0.0833, -0.0517, -0.0677, 0.4038, -0.0492], [-0.0057, -0.0023, -0.0028, -0.0062, 0.0031, -0.0014, 0.0073, 0.0081], [-0.0026, 0.0008, 0.0024, 0.0031, -0.0114, -0.0005, 0.007, 0.0011], [0.0002, -0.0016, 0.0, 0.0156, -0.0093, -0.0059, 0.0039, -0.003], [-0.0008, -0.0022, 0.0058, 0.0088, -0.0093, -0.0026, 0.001, -0.0006], [-0.0001, -0.0014, 0.0107, -0.0028, -0.011, 0.008, -0.0006, -0.0028], [-0.0006, 0.0134, -0.0066, -0.0018, -0.0117, 0.0053, 0.0064, -0.0045], [-0.0021, 0.0165, -0.0128, 0.0002, -0.0071, -0.0044, 0.0063, 0.0033], [-0.0036, -0.0024, -0.007, -0.0024, 0.0032, 0.0035, 0.0087, 0.0], [-0.0027, -0.0012, -0.0118, 0.0001, -0.0014, 0.0065, 0.0151, -0.0047], [-0.0207, -0.0022, -0.0268, -0.0295, -0.0113, 0.0975, 0.0034, -0.0104], [-0.318, 0.3819, -0.4357, 0.0258, -0.364, 0.849, 0.138, -0.277], [-0.898, 0.8724, -0.475, 0.347, -0.6382, 1.1083, 0.5686, -0.8852], [-1.0722, 0.0231, 0.4124, 0.3371, 0.5851, -0.4006, 0.4678, -0.3528], [-0.4752, -0.8096, 0.0441, -0.1745, 1.4396, -0.7786, -0.2091, 0.9632], [0.3837, -0.4291, -0.2053, -0.2297, 0.4948, -0.2776, -0.2318, 0.4952], [0.7332, -0.0956, -0.0428, -0.0945, -0.1094, -0.1397, -0.0415, -0.2098], [1.5782, -0.195, -0.0747, -0.1775, -0.1947, -0.271, -0.0926, -0.5727], [0.7772, -0.1066, -0.0306, -0.0941, -0.0904, -0.1312, -0.0447, -0.2796], [0.0497, -0.0944, -0.1154, 0.6792, -0.0837, -0.1834, -0.1332, -0.1187], [0.6522, -0.4392, -0.465, 1.9896, -0.374, -0.1908, -0.5462, -0.6266], [1.329, -0.7209, -0.6333, 1.5458, -0.5614, 0.8714, -0.7806, -1.05], [0.4687, -0.4354, -0.3464, 0.1219, -0.2947, 1.4904, -0.4457, -0.5588], [-0.0659, -0.0811, -0.0695, -0.1469, -0.0493, 0.5715, -0.0803, -0.0784], [-0.0013, 0.0026, -0.0063, 0.0029, -0.0054, -0.0023, 0.0102, -0.0004], [-0.0052, -0.0071, -0.0096, 0.0097, 0.0032, -0.0048, 0.0111, 0.0028], [-0.0096, 0.0027, -0.0114, 0.0116, 0.004, -0.0021, 0.0017, 0.003], [-0.006, 0.0142, -0.0019, -0.0014, -0.0011, 0.0001, -0.0052, 0.0013], [-0.0038, 0.02, -0.0005, 0.0006, -0.0096, -0.0006, -0.0048, -0.0011], [-0.003, 0.0113, -0.006, 0.0067, -0.0023, 0.0001, -0.0038, -0.003], [-0.0003, -0.0022, -0.0057, -0.0015, 0.0107, 0.0031, -0.001, -0.0031], [0.0024, -0.0069, -0.0026, -0.0025, 0.004, 0.0029, 0.0046, -0.0018], [0.0027, -0.0007, -0.006, -0.0039, -0.0078, 0.0059, 0.0117, -0.0019], [0.001, 0.0036, -0.0079, -0.007, -0.0059, 0.0045, 0.0115, 0.0003]], "b": [-1.1111, 0.4039, -0.3862, 0.2207, -0.5578, 0.3324, 0.8655, 0.2325], "range": [400.0, 4000.0, 72], "unit": "cm-1", "templates": {"Primary amide (benzamide-like)": [[3369, "N-H stretch (NH2 asym)", 0.9], [3177, "N-H stretch (NH2 sym)", 0.7], [3065, "aromatic C-H stretch", 0.3], [1661, "amide C=O stretch (Amide I)", 1.0], [1626, "N-H bend (Amide II)", 0.8], [1579, "aromatic C=C", 0.8], [1450, "aromatic C=C / C-H bend", 0.4], [1405, "C-N stretch", 0.7], [771, "mono-substituted benzene C-H oop", 0.6], [685, "mono-substituted benzene C-H oop", 0.5]], "Ketone": [[2950, "aliphatic C-H stretch", 0.6], [1715, "ketone C=O stretch", 1.0], [1360, "CH3 bend", 0.5], [1220, "C-C(=O)-C stretch", 0.5]], "Ester": [[2980, "aliphatic C-H stretch", 0.6], [1735, "ester C=O stretch", 1.0], [1240, "C-O stretch", 0.9], [1040, "C-O stretch", 0.7]], "Alcohol": [[3350, "O-H stretch (broad)", 0.9], [2950, "aliphatic C-H stretch", 0.6], [1450, "C-H bend", 0.4], [1050, "C-O stretch", 0.8]], "Carboxylic acid": [[3000, "O-H stretch (very broad)", 0.8], [1710, "acid C=O stretch", 1.0], [1410, "O-H bend", 0.5], [1280, "C-O stretch", 0.8], [930, "O-H oop bend", 0.5]], "Amine": [[3400, "N-H stretch", 0.7], [2920, "aliphatic C-H stretch", 0.6], [1600, "N-H bend", 0.6], [1120, "C-N stretch", 0.7]], "Nitrile": [[2950, "aliphatic C-H stretch", 0.6], [2240, "C\u2261N stretch", 0.9], [1450, "C-H bend", 0.4]], "Aromatic hydrocarbon": [[3030, "aromatic C-H stretch", 0.5], [1600, "aromatic C=C", 0.7], [1495, "aromatic C=C", 0.6], [750, "aromatic C-H oop", 0.8], [690, "aromatic C-H oop", 0.7]]}}, "1H": {"classes": ["Primary amide (benzamide-like)", "Ester", "Alcohol (ethanol-like)", "Ketone (acetone-like)", "Carboxylic acid", "Amine", "Aromatic hydrocarbon"], "W": [[0.0033, 0.0057, -0.0065, 0.0141, 0.0081, -0.0149, -0.0097], [0.0012, 0.0106, -0.0164, 0.0122, -0.0179, 0.0094, 0.001], [-0.2093, -0.4924, -0.7293, -0.3187, 0.7558, 1.3071, -0.3132], [-0.6841, -0.5985, -0.5566, -1.1523, 1.817, 2.1599, -0.9853], [-0.8198, 1.2703, 1.8869, -1.6006, 0.4786, -0.1278, -1.0875], [-0.7248, 1.3494, 0.8119, -1.4717, -0.6743, 1.6801, -0.9706], [-0.4121, 0.0155, -0.6567, -0.8241, 2.5002, 0.0604, -0.6832], [-0.4751, 1.2815, -0.9069, 1.2685, 0.5236, -0.9663, -0.7254], [-1.0869, 1.605, -1.4558, 2.5593, -0.2336, -1.5455, 0.1575], [-1.2695, -0.5778, -0.9305, -0.1639, 1.8403, -1.0427, 2.1441], [-0.6835, -1.1546, 0.3069, -0.9565, -0.2193, 1.8525, 0.8545], [-0.1771, -0.3855, 0.1246, -0.1724, -0.9165, 1.7334, -0.2065], [-0.0251, -0.041, -0.0921, -0.0221, -0.1038, 0.2998, -0.0156], [-0.1302, -0.2844, 1.2879, -0.1429, -0.2357, -0.3837, -0.1111], [-0.2902, -0.5741, 2.9266, -0.3247, -0.5461, -0.9094, -0.2821], [-0.2279, 1.1123, 1.1455, -0.5821, -0.5354, -0.6392, -0.2732], [-0.189, 2.8564, -0.5079, -0.9168, -0.579, -0.3839, -0.2797], [-0.0778, 1.2336, -0.2625, -0.3813, -0.2527, -0.1355, -0.1238], [0.0009, -0.0094, -0.0135, 0.0285, -0.0078, 0.0092, -0.0079], [-0.0053, -0.0064, -0.0105, 0.0174, -0.0168, 0.0145, 0.007], [-0.0076, 0.0018, -0.012, 0.0032, -0.0283, 0.0287, 0.0141], [-0.0046, 0.0082, -0.0126, -0.0, -0.0119, 0.0141, 0.0068], [0.0032, 0.0156, -0.0083, -0.0023, -0.007, 0.0035, -0.0048], [0.0016, 0.0013, 0.0028, 0.0097, 0.0013, -0.0032, -0.0134], [0.8611, -0.1054, -0.1179, -0.1296, -0.0901, -0.1056, -0.3124], [1.9739, -0.2196, -0.2797, -0.3262, -0.2205, -0.2389, -0.689], [0.9672, -0.1011, -0.1383, -0.1575, -0.1047, -0.1231, -0.3426], [-0.0179, -0.038, -0.0473, -0.1168, -0.0537, -0.0518, 0.3256], [0.206, -0.2864, -0.2893, -0.6608, -0.3913, -0.29, 1.7117], [1.2727, -0.5523, -0.5822, -1.1413, -0.726, -0.5396, 2.2687], [1.7134, -0.3563, -0.4247, -0.6661, -0.4409, -0.3571, 0.5317], [2.0055, -0.2097, -0.2921, -0.3202, -0.224, -0.2285, -0.7311], [0.8459, -0.0949, -0.124, -0.1264, -0.0933, -0.1034, -0.3039], [0.0064, -0.0107, 0.0039, -0.0018, -0.0022, -0.0061, 0.0106], [-0.0008, -0.0006, -0.0037, -0.0143, -0.0107, 0.0136, 0.0166], [-0.0013, 0.0011, -0.0124, -0.0103, -0.0252, 0.0417, 0.0063], [-0.0017, -0.0017, -0.0043, -0.0046, -0.0181, 0.036, -0.0056], [-0.0007, -0.0037, -0.017, 0.0045, 0.0149, 0.0084, -0.0063], [0.0045, 0.0082, -0.0251, -0.0016, 0.0345, -0.0169, -0.0036], [0.0072, 0.0007, 0.0033, 0.0057, 0.0083, -0.0133, -0.0119], [0.0049, -0.0101, 0.0158, 0.0193, -0.0134, -0.0014, -0.0152], [0.0021, -0.0071, 0.0068, 0.0232, -0.0103, -0.0026, -0.012], [-0.0018, -0.0022, -0.0015, 0.0183, 0.0021, -0.0174, 0.0025], [-0.003, 0.0067, -0.0113, 0.0058, 0.0139, -0.0194, 0.0073], [-0.0233, -0.0567, -0.0681, -0.0587, 0.3922, -0.1425, -0.043], [-0.0625, -0.2224, -0.1918, -0.1791, 1.2753, -0.4691, -0.1504], [-0.054, -0.2325, -0.1874, -0.1728, 1.2876, -0.4823, -0.1586], [-0.0162, -0.0914, -0.048, -0.04, 0.4055, -0.1527, -0.0573]], "b": [0.1326, -0.6403, 0.2749, 1.1526, -0.5197, -0.2275, -0.1724], "range": [0.0, 12.0, 48], "unit": "ppm", "templates": {"Primary amide (benzamide-like)": [[7.85, "ortho Ar-H (2H)", 0.7], [7.5, "meta/para Ar-H (3H)", 1.0], [6.4, "amide NH2 (2H, broad)", 0.7]], "Ester": [[4.1, "OCH2 quartet", 0.7], [2.05, "COCH3 singlet", 1.0], [1.25, "CH3 triplet", 1.0]], "Alcohol (ethanol-like)": [[3.65, "CH2 quartet", 0.7], [2.6, "OH singlet", 0.3], [1.2, "CH3 triplet", 1.0]], "Ketone (acetone-like)": [[2.1, "CO(CH3)2 singlet (6H)", 1.0]], "Carboxylic acid": [[11.5, "COOH proton", 0.3], [2.35, "CH2 next to C=O", 0.7], [1.6, "CH2", 0.7], [0.95, "CH3 triplet", 1.0]], "Amine": [[2.7, "CH2-N", 0.7], [1.4, "NH2 broad", 0.5], [1.3, "CH2", 0.7], [0.9, "CH3", 1.0]], "Aromatic hydrocarbon": [[7.3, "Ar-H (5H)", 1.0], [2.35, "Ar-CH3", 1.0]]}}, "13C": {"classes": ["Primary amide (benzamide-like)", "Ester", "Ketone", "Alcohol (ethanol-like)", "Carboxylic acid", "Aromatic hydrocarbon"], "W": [[-0.001, -0.0151, 0.0186, 0.0092, -0.0072, -0.0045], [-0.1937, 0.8351, -0.4591, -0.8977, 1.058, -0.3425], [-0.6828, 1.3724, -1.4215, -0.3891, 2.0719, -0.9508], [-1.4487, -0.2778, -1.7703, 2.0028, 1.1588, 0.3351], [-1.9434, 1.7972, -0.6754, -0.5118, -0.5739, 1.9073], [-1.0661, 0.4489, 1.8022, -1.406, -0.1584, 0.3793], [-0.538, -1.3124, 1.6946, -0.9192, 1.8155, -0.7405], [-0.2266, -0.5957, 0.3558, -0.4359, 1.1772, -0.2748], [-0.0116, -0.0717, -0.0169, -0.0244, 0.1458, -0.0212], [-0.0025, -0.0096, 0.0192, 0.0015, -0.0146, 0.0061], [-0.1809, -0.2339, -0.2264, 1.3147, -0.4278, -0.2456], [-0.4601, 0.4761, -0.657, 2.574, -1.2153, -0.7177], [-0.3341, 1.9998, -0.4932, 0.4438, -1.0303, -0.586], [-0.0693, 0.9749, -0.0961, -0.386, -0.2755, -0.148], [-0.0012, -0.0061, 0.0236, -0.0038, -0.0149, 0.0024], [-0.0088, 0.0017, 0.0229, -0.0066, -0.009, -0.0003], [-0.0097, -0.0054, 0.0215, -0.0076, 0.0074, -0.0061], [0.0048, -0.0147, 0.0138, 0.0055, 0.0056, -0.0149], [0.0057, -0.0088, 0.0025, 0.0089, -0.0008, -0.0074], [-0.0024, 0.0071, 0.0113, 0.0039, -0.0141, -0.0058], [0.0069, -0.0008, 0.0307, 0.0098, -0.0249, -0.0218], [0.0048, -0.0162, 0.0321, 0.0105, -0.013, -0.0181], [-0.013, -0.0094, 0.0132, 0.0005, 0.0093, -0.0006], [-0.2443, -0.0474, -0.0364, -0.0428, -0.0315, 0.4024], [0.6293, -0.5242, -0.5415, -0.4521, -0.4022, 1.2907], [1.8852, -1.0769, -1.1242, -0.9439, -0.8138, 2.0736], [1.8161, -0.6076, -0.663, -0.5796, -0.4785, 0.5125], [0.432, -0.4081, -0.4018, -0.3962, -0.3199, 1.094], [-0.2832, -0.1357, -0.1218, -0.1273, -0.1101, 0.7782], [0.0114, -0.0028, -0.009, 0.0075, -0.0036, -0.0035], [-0.0031, -0.0125, 0.0025, 0.0165, -0.0028, -0.0006], [-0.0099, -0.0236, 0.0078, 0.0125, 0.0083, 0.0049], [0.7888, 0.0474, -0.1208, -0.143, -0.0737, -0.4986], [1.7381, 1.0616, -0.3677, -0.7192, -0.4633, -1.2495], [0.6321, 1.9566, -0.4351, -1.0991, -0.2451, -0.8094], [-0.1462, 0.3818, -0.4462, -0.6469, 1.13, -0.2724], [-0.0734, -0.4667, -0.3633, -0.2759, 1.3545, -0.1751], [-0.0112, -0.117, -0.1089, -0.0785, 0.3891, -0.0734], [0.0011, 0.0088, 0.0061, 0.0268, -0.0285, -0.0142], [-0.0246, -0.0208, 0.133, 0.0006, -0.0549, -0.0333], [-0.1598, -0.1893, 1.0144, -0.1636, -0.3158, -0.1859], [-0.2749, -0.3258, 1.787, -0.2992, -0.5675, -0.3197], [-0.0974, -0.1363, 0.7452, -0.1275, -0.2397, -0.1443], [0.0235, -0.0055, 0.0091, -0.0079, 0.0003, -0.0195]], "b": [0.0811, -0.4912, 1.2523, 0.4409, -0.4761, -0.8069], "range": [0.0, 220.0, 44], "unit": "ppm", "templates": {"Primary amide (benzamide-like)": [[168.0, "amide carbonyl C=O", 0.5], [134.4, "ipso aromatic C", 0.5], [131.2, "para aromatic CH", 0.8], [128.2, "meta aromatic CH (2C)", 1.0], [127.6, "ortho aromatic CH (2C)", 1.0]], "Ester": [[171.0, "ester carbonyl", 0.5], [60.5, "OCH2", 0.8], [21.0, "COCH3", 1.0], [14.2, "CH3", 0.9]], "Ketone": [[206.0, "ketone carbonyl", 0.5], [30.0, "CO(CH3)2", 1.0]], "Alcohol (ethanol-like)": [[58.0, "CH2OH", 0.9], [18.0, "CH3", 1.0]], "Carboxylic acid": [[180.0, "acid carbonyl", 0.5], [34.0, "CH2", 0.8], [18.5, "CH2", 0.8], [13.5, "CH3", 1.0]], "Aromatic hydrocarbon": [[137.8, "ipso aromatic C", 0.5], [129.0, "aromatic CH", 1.0], [128.2, "aromatic CH", 1.0], [125.4, "para aromatic CH", 0.8], [21.3, "Ar-CH3", 1.0]]}}, "XRD": {"classes": ["Cubic oxide (spinel-like)", "Layered hydroxide", "FCC metal", "Tetragonal oxide (anatase-like)", "Hexagonal (wurtzite-like)", "Monoclinic oxide"], "W": [[0.0016, -0.0063, 0.0074, -0.0059, -0.0045, 0.0078], [0.0086, -0.0086, 0.0029, 0.0016, -0.0103, 0.0058], [-0.0067, 0.0756, -0.0079, -0.0083, -0.0384, -0.0143], [-0.2025, 1.1508, -0.1884, -0.1748, -0.3179, -0.2671], [-0.3934, 2.261, -0.3793, -0.3523, -0.6043, -0.5317], [-0.1567, 0.971, -0.1628, -0.152, -0.2654, -0.2342], [0.0035, -0.0012, 0.0128, 0.0015, -0.0121, -0.0046], [-0.0016, 0.0027, 0.0145, 0.0067, -0.0183, -0.0039], [-0.0009, -0.0, 0.0094, 0.006, -0.0211, 0.0066], [0.0073, -0.0025, 0.0032, -0.0068, -0.0174, 0.0162], [-0.1109, 0.6905, -0.1096, -0.1102, -0.2071, -0.1526], [-0.3638, 1.4725, -0.3186, -0.3961, -0.5682, 0.1742], [-0.6288, 0.263, -0.6114, 0.6467, -0.8535, 1.184], [-0.7514, -0.6301, -0.8377, 2.3349, -0.9554, 0.8396], [-0.466, -0.4195, -0.4447, 0.8888, -0.5505, 0.9919], [0.5012, -0.6197, -0.4868, -0.9471, -1.186, 2.7384], [1.6298, -0.6416, -0.6745, -0.8407, -0.3791, 0.9062], [-0.4201, -0.7715, -0.7683, -0.9579, 2.0638, 0.8539], [-1.0589, 0.4469, -0.4972, -0.6079, 1.4138, 0.3033], [-0.0427, 1.0615, -1.1507, -1.2912, 1.0449, 0.3783], [1.4992, -0.4237, -0.9401, -0.8967, 1.6516, -0.8902], [-0.0745, -0.9388, 1.1142, 0.2786, 0.7936, -1.1732], [-0.8066, -0.4817, 2.1982, 0.0247, -0.3571, -0.5774], [-0.1946, -0.1455, 0.8307, -0.1548, -0.1852, -0.1506], [0.9039, -0.1002, -0.0777, -0.1142, -0.4909, -0.1208], [1.872, -0.3272, 0.555, -0.4356, -1.2825, -0.3817], [0.4779, -0.3492, 1.6384, -0.5291, -0.8775, -0.3604], [-0.6466, -0.3004, 0.4729, 0.5088, 0.3759, -0.4106], [-1.0872, -0.5095, -0.7341, 1.4228, 1.1228, -0.2148], [-0.6256, -0.3869, -0.4388, 0.3557, 0.2688, 0.8268], [-0.0688, -0.0788, -0.0565, -0.156, -0.1426, 0.5027], [-0.0838, -0.0678, -0.1447, 0.6622, -0.1827, -0.1832], [-0.2294, -0.1797, -0.3641, 1.556, -0.381, -0.4017], [0.4351, -0.4023, -0.6543, 1.2647, 0.0214, -0.6645], [1.4265, -0.593, -0.8212, 0.0629, 0.7073, -0.7825], [0.5815, 0.394, -0.4026, -0.3527, 0.1962, -0.4163], [-0.2328, 1.4194, -0.2301, -0.2122, -0.4209, -0.3233], [0.7585, 0.3628, -0.5192, 0.1631, -0.2309, -0.5344], [1.8294, -0.6938, -0.4402, 0.4593, -0.1995, -0.9553], [0.5874, -0.4402, 0.7137, -0.0152, -0.298, -0.5477], [-0.124, -0.0699, 0.4997, -0.1093, -0.1313, -0.0652], [0.011, 0.0015, -0.0068, 0.0169, -0.0222, -0.0004], [0.011, 0.0026, -0.0089, 0.0162, -0.0175, -0.0034], [0.0011, 0.0055, -0.0023, 0.0139, -0.018, -0.0003], [-0.0161, 0.0084, 0.0029, 0.0103, -0.0064, 0.0009], [-0.0231, -0.0008, 0.0021, 0.0074, 0.0189, -0.0044], [-0.0159, -0.001, 0.0049, -0.0002, 0.022, -0.0098], [-0.1286, -0.0781, 0.5043, -0.1251, -0.0953, -0.0771], [-0.2705, -0.1761, 1.1389, -0.2774, -0.2523, -0.1626], [-0.1134, -0.0827, 0.5132, -0.1211, -0.1228, -0.0732]], "b": [-0.7881, 0.0443, 0.7304, 0.0703, -0.2032, 0.1462], "range": [5.0, 80.0, 50], "unit": "deg 2theta", "templates": {"Cubic oxide (spinel-like)": [[30.2, "(220)", 0.6], [35.5, "(311)", 1.0], [43.1, "(400)", 0.5], [57.0, "(511)", 0.6], [62.6, "(440)", 0.7]], "Layered hydroxide": [[11.3, "(003)", 1.0], [22.7, "(006)", 0.6], [34.4, "(012)", 0.7], [60.1, "(110)", 0.5]], "FCC metal": [[38.1, "(111)", 1.0], [44.3, "(200)", 0.5], [64.4, "(220)", 0.3], [77.5, "(311)", 0.3]], "Tetragonal oxide (anatase-like)": [[25.3, "(101)", 1.0], [37.8, "(004)", 0.4], [48.0, "(200)", 0.5], [53.9, "(105)", 0.4], [55.1, "(211)", 0.4], [62.7, "(204)", 0.3]], "Hexagonal (wurtzite-like)": [[31.8, "(100)", 0.6], [34.4, "(002)", 0.5], [36.3, "(101)", 1.0], [47.5, "(102)", 0.3], [56.6, "(110)", 0.4], [62.9, "(103)", 0.3]], "Monoclinic oxide": [[24.5, "(-111)", 0.7], [28.2, "(111)", 1.0], [31.5, "(-211)", 0.4], [34.2, "(020)", 0.4], [49.3, "(220)", 0.3]]}}};
+"use strict";
+const MODEL={"IR": {"classes": ["Primary amide (benzamide-like)", "Ketone", "Ester", "Alcohol", "Carboxylic acid", "Amine", "Nitrile", "Aromatic hydrocarbon"], "W": [[-0.2399, 0.2875, -0.0316, -0.038, 0.003, -0.1124, -0.0607, 0.1921], [-0.3976, 0.4976, -0.1842, -0.1398, 0.1288, -0.2877, -0.1512, 0.5342], [-0.2985, 0.3679, -0.371, -0.1718, 0.2698, -0.4934, -0.1508, 0.8479], [0.5008, -0.398, -0.3458, 0.0816, 0.1124, -0.6154, -0.0853, 0.7496], [0.873, -0.7153, -0.2829, 0.2184, 0.1089, -0.4552, -0.1758, 0.4289], [0.5024, -0.4226, -0.3429, 0.022, 0.2854, -0.1865, -0.1321, 0.2744], [0.9194, -0.1495, -0.6785, -0.1999, 0.3244, 0.0897, -0.0754, -0.2302], [1.3808, 0.1167, -0.9689, -0.346, 0.5037, 0.0604, -0.1669, -0.5798], [0.8871, 0.0333, -0.968, -0.4243, 1.2444, -0.2127, -0.199, -0.3608], [0.4958, -0.2064, -1.1049, -0.5058, 1.3479, -0.4942, -0.0758, 0.5435], [-0.5348, -0.3552, -1.1678, 0.1941, 0.363, -0.9098, 0.4469, 1.9636], [-1.1284, -0.0897, -0.9903, 0.5619, 0.0733, -0.9215, 0.3828, 2.1119], [-0.9982, -0.0974, -0.8401, -0.1965, 0.3065, 0.1105, 0.3721, 1.343], [-1.0682, -0.3905, -1.1094, -0.0064, -0.0169, 0.8871, 0.8998, 0.8043], [-0.8621, -0.1863, -1.282, 0.1198, -0.4517, 1.6538, -0.242, 1.2507], [-0.1588, -0.2879, -0.71, -0.8789, -0.4802, 1.9724, -0.6191, 1.1625], [-0.0464, -0.625, -0.2367, -0.788, -0.1507, 1.1699, -0.2922, 0.969], [-0.2641, -0.5627, -0.1289, -0.2297, 0.0219, 0.3862, 0.4178, 0.3595], [-0.1397, -0.2958, -0.177, 0.2568, -0.056, 0.1696, 0.3789, -0.1368], [-0.0705, -0.2513, -0.1327, 0.6819, -0.1254, -0.2837, -0.1162, 0.298], [-0.436, 0.1542, -0.2199, 0.7693, -0.2134, -0.6386, -0.0321, 0.6164], [-1.2222, 0.8803, -0.3389, -0.0096, -0.2855, -0.6595, 1.5682, 0.0672], [-1.2384, 0.4168, -0.1208, -0.0549, -0.1636, -0.8178, 2.2316, -0.2529], [-0.4735, -0.2912, 0.0137, 0.7507, 0.0452, -0.8106, 1.1969, -0.4313], [-0.3922, -0.7747, 0.4166, 1.5535, -0.0259, -0.6245, 0.5585, -0.7113], [-0.765, -1.2202, 0.6687, 2.6717, 0.0216, -0.6852, -0.2086, -0.4831], [-0.5117, -1.7394, 0.5714, 2.5451, 0.5054, -0.6326, -0.4778, -0.2604], [-0.3337, -1.8624, 0.7302, 0.9998, 1.4355, -0.0324, -0.2802, -0.6568], [-1.189, -0.9581, 1.0746, 0.4356, 2.2035, -0.2982, -0.5175, -0.7507], [-0.8863, 0.179, 1.0253, 0.2665, 1.864, -0.8663, -0.8703, -0.712], [-0.3297, 0.728, 1.865, -0.0562, 0.6427, -0.6772, -1.1543, -1.0183], [-1.198, -0.2091, 2.0783, 1.0634, 0.3786, -0.1313, -0.8656, -1.1163], [-1.8606, -0.0701, 1.4546, 1.5175, 0.4635, -0.0169, -0.672, -0.816], [-1.8694, 1.0914, 2.6304, 0.3124, -0.4188, -0.5936, -0.4812, -0.6712], [-0.8119, 0.9458, 2.3276, 0.0224, -0.7897, -0.8462, 0.0354, -0.8835], [-0.0141, 0.2542, 1.6674, -0.4159, -0.6091, -0.4972, 0.518, -0.9033], [0.6724, -0.52, 0.7964, -0.3181, -0.3879, -0.1902, 0.5304, -0.583], [1.3533, 0.3686, -0.3048, 0.0718, -0.1047, -0.7421, -0.2594, -0.3829], [0.4736, 1.7471, -0.4896, 0.6079, -0.0631, -0.8487, -0.8376, -0.5894], [0.5921, -0.1265, -0.243, 0.9027, 0.0192, -0.1827, -0.048, -0.9139], [0.8835, -0.717, -0.2554, -0.1864, 0.0739, -0.1986, 1.3325, -0.9324], [0.6831, -0.0835, -0.3243, -0.6516, -0.2851, -0.4236, 2.0718, -0.9868], [-0.2625, -0.0228, -0.0716, -0.2483, -0.4791, -0.3994, 1.7076, -0.2238], [-0.38, -0.2685, -0.1374, 0.164, -0.3484, -0.8957, 0.9316, 0.9344], [-0.0115, -0.5674, -0.4852, 0.2199, -0.1445, -1.1888, 0.9257, 1.2517], [0.2704, -0.4499, -0.3065, 0.0568, -0.096, -0.746, 0.6887, 0.5826], [0.2783, -0.0255, -0.3389, 0.1907, -0.1761, -0.2234, 0.1971, 0.0979], [0.2352, 0.419, -0.9272, 0.7474, -0.4085, -0.0478, -0.1021, 0.084], [0.294, 0.9059, -0.9477, 0.252, -0.4493, 0.0802, -0.4535, 0.3183], [0.6628, 1.2343, -0.5766, -0.6214, -0.333, 0.2467, -0.7129, 0.1], [1.6942, 0.6052, -0.6171, -0.6776, -0.2219, -0.0453, -0.6533, -0.0842], [1.3249, 1.5012, -0.4671, -0.6657, -0.2977, -0.5191, -0.676, -0.2004], [0.7834, 1.9227, 0.3954, -0.9489, -0.1895, -0.84, -0.7668, -0.3562], [1.0426, 1.2428, 1.0333, -1.3821, 0.5999, -1.2091, -0.7851, -0.5423], [0.2077, 1.0304, 1.3679, -1.4797, 1.3779, -1.2069, -0.6788, -0.6185], [-0.7881, 0.6939, 0.8985, -1.0067, 1.7052, -0.7455, -0.4387, -0.3185], [-0.624, 0.1113, 0.1036, -0.4116, 1.3195, -0.2673, -0.2342, 0.0028], [-0.1445, -0.0461, -0.0613, -0.0814, 0.3977, -0.0419, -0.0723, 0.0497], [-0.0017, -0.0006, -0.0002, -0.0023, -0.0011, -0.0004, -0.0031, 0.0094], [-0.0246, -0.0346, -0.0046, -0.0206, -0.0087, -0.0093, 0.1129, -0.0106], [-0.058, -0.0805, -0.011, -0.05, -0.0208, -0.0221, 0.2677, -0.0252], [-0.0322, -0.0426, -0.0064, -0.0302, -0.0122, -0.0125, 0.1503, -0.0142], [-0.0034, -0.0036, -0.0008, -0.0043, -0.0016, -0.0014, 0.0169, -0.0016], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [-0.0061, -0.0122, -0.002, -0.0903, -0.0023, -0.0091, 0.1263, -0.0043], [-0.037, -0.0513, -0.0073, -0.2785, -0.0087, -0.0752, 0.5022, -0.0443], [-0.0847, -0.0963, -0.0169, -0.3989, -0.0166, -0.1602, 0.8717, -0.0982], [-0.1603, -0.1259, -0.0415, -0.4834, -0.032, -0.1658, 1.1144, -0.1055], [-0.2464, -0.1128, -0.0633, -0.3137, -0.0447, -0.1585, 1.0303, -0.091], [-0.1032, -0.0369, -0.0259, -0.0706, -0.0179, -0.0591, 0.3463, -0.0326], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [-0.0131, -0.0256, -0.0182, -0.0965, -0.0084, 0.2653, -0.0603, -0.0433], [-0.052, -0.1014, -0.0721, -0.3325, -0.03, 0.9863, -0.2521, -0.1462], [-0.1078, -0.2074, -0.1269, -0.5967, -0.0559, 1.8064, -0.4678, -0.2439], [-0.1188, -0.3022, -0.185, -0.6427, -0.1093, 2.145, -0.5282, -0.2588], [-0.1443, -0.5103, -0.2821, 0.1668, -0.0687, 1.8273, -0.5444, -0.4444], [-0.5169, -0.3945, -0.3701, 0.8349, 0.0664, 1.2521, -0.7477, -0.1243], [-1.0002, 0.3003, -0.4806, 0.477, -0.0767, -0.039, -0.6626, 1.4817], [-0.9278, 0.6312, -1.0165, 0.7732, -0.564, 0.5691, -0.629, 1.1638], [-1.0485, 0.2125, -1.0672, 1.282, -0.3116, 0.7321, -0.6988, 0.8994], [-1.6328, 0.4279, -0.5567, 0.2714, -0.6253, 0.5229, 0.1114, 1.4813], [-1.6299, 0.3624, -0.4443, 0.5128, -1.1809, 0.6478, 0.8005, 0.9316], [-1.5139, 0.0616, -0.1774, 0.1692, -0.834, -0.5369, 1.4978, 1.3337], [-1.021, -0.2, -0.2206, -0.5153, -0.4539, -0.8532, 0.2735, 2.9905], [-0.7975, 0.0238, -0.6493, 0.0132, -0.4005, -0.3127, -0.2194, 2.3423], [-0.5561, -0.0436, -0.431, 0.4152, -0.2623, -0.4755, 0.8536, 0.4996], [-0.1922, -0.1034, -0.0786, 0.0916, -0.0885, -0.4132, 0.9113, -0.1269], [-0.0333, -0.024, -0.0047, -0.0661, -0.0137, -0.1178, 0.2166, 0.0431], [-0.0127, -0.0041, -0.0011, -0.0113, -0.0019, -0.0061, 0.0123, 0.0249], [-0.0362, -0.0067, -0.0029, -0.022, -0.0033, -0.0104, 0.0914, -0.01], [-0.0442, -0.0093, -0.004, -0.0316, -0.0046, -0.0158, 0.1262, -0.0167], [-0.0242, -0.0043, -0.0019, -0.0143, -0.0022, -0.0074, 0.0618, -0.0075], [-0.0051, -0.0004, -0.0002, -0.0013, -0.0003, -0.0007, 0.0083, -0.0004], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0647, -0.0348, -0.0031, -0.0073, -0.0045, -0.006, -0.0053, -0.0037], [0.3166, -0.1825, -0.0276, -0.0203, -0.0417, -0.0175, -0.0168, -0.0103], [0.5157, -0.3086, -0.0545, -0.0176, -0.0894, -0.0163, -0.0187, -0.0105], [0.332, -0.2026, -0.0335, -0.007, -0.0648, -0.0067, -0.0105, -0.0069], [0.0901, -0.0589, -0.0074, -0.0018, -0.0145, -0.0018, -0.003, -0.0026], [0.0821, -0.0828, -0.0138, -0.008, 0.0395, -0.0065, -0.0061, -0.0045], [0.1242, -0.3509, -0.2037, -0.1101, 0.7226, -0.0936, -0.0548, -0.0337], [-0.2672, -0.6399, -0.7111, -0.3466, 2.4563, -0.276, -0.1318, -0.0835], [-0.5766, -0.5945, -0.9143, -0.3932, 3.0128, -0.3074, -0.1367, -0.09], [-0.3573, -0.2846, -0.5356, 0.3461, 1.3586, -0.2069, -0.1387, -0.1815], [-0.2658, -0.2445, -0.3973, 1.8178, 0.143, -0.3416, -0.2948, -0.4168], [-0.2716, -0.2931, -0.3491, 2.324, -0.0839, -0.522, -0.407, -0.3974], [-0.1366, -0.1576, -0.1295, 1.2244, -0.0586, -0.3408, -0.2319, -0.1693], [-0.0296, -0.0338, -0.0146, 0.2959, -0.0106, -0.0915, -0.0761, -0.0397], [-0.0027, -0.004, -0.0021, 0.0619, -0.0013, -0.0158, -0.0235, -0.0124], [-0.0003, -0.001, -0.0003, 0.012, -0.0003, -0.0043, -0.002, -0.0038], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], "b": [2.1827, -0.0139, -0.6536, -0.2241, -0.7253, 0.8768, -0.041, -1.4017], "range": [400, 4000, 144], "unit": "cm-1", "templates": {"Primary amide (benzamide-like)": [[3369, "N-H stretch (NH2 asym)", 0.9], [3177, "N-H stretch (NH2 sym)", 0.7], [3065, "aromatic C-H stretch", 0.3], [1661, "amide C=O stretch (Amide I)", 1.0], [1626, "N-H bend (Amide II)", 0.8], [1579, "aromatic C=C", 0.8], [1450, "aromatic C=C / C-H bend", 0.4], [1405, "C-N stretch", 0.7], [771, "mono-substituted benzene C-H oop", 0.6], [685, "mono-substituted benzene C-H oop", 0.5]], "Ketone": [[2950, "aliphatic C-H stretch", 0.6], [1715, "ketone C=O stretch", 1.0], [1360, "CH3 bend", 0.5], [1220, "C-C(=O)-C stretch", 0.5]], "Ester": [[2980, "aliphatic C-H stretch", 0.6], [1735, "ester C=O stretch", 1.0], [1240, "C-O stretch", 0.9], [1040, "C-O stretch", 0.7]], "Alcohol": [[3350, "O-H stretch (broad)", 0.9], [2950, "aliphatic C-H stretch", 0.6], [1450, "C-H bend", 0.4], [1050, "C-O stretch", 0.8]], "Carboxylic acid": [[3000, "O-H stretch (very broad)", 0.8], [1710, "acid C=O stretch", 1.0], [1410, "O-H bend", 0.5], [1280, "C-O stretch", 0.8], [930, "O-H oop bend", 0.5]], "Amine": [[3400, "N-H stretch", 0.7], [2920, "aliphatic C-H stretch", 0.6], [1600, "N-H bend", 0.6], [1120, "C-N stretch", 0.7]], "Nitrile": [[2950, "aliphatic C-H stretch", 0.6], [2240, "C\u2261N stretch", 0.9], [1450, "C-H bend", 0.4]], "Aromatic hydrocarbon": [[3030, "aromatic C-H stretch", 0.5], [1600, "aromatic C=C", 0.7], [1495, "aromatic C=C", 0.6], [750, "aromatic C-H oop", 0.8], [690, "aromatic C-H oop", 0.7]]}}, "1H": {"classes": ["Primary amide (benzamide-like)", "Ester", "Alcohol (ethanol-like)", "Ketone (acetone-like)", "Carboxylic acid", "Amine", "Aromatic hydrocarbon"], "W": [[-0.1892, 0.605, -0.5168, 0.1797, 0.1149, 0.0413, -0.235], [0.3585, 0.1199, -0.2666, -0.0298, -0.1325, 0.1673, -0.2168], [0.3354, 0.0107, 0.2278, -0.2139, -0.2699, 0.0146, -0.1048], [-0.0535, 0.0411, 0.6141, -0.3019, -0.2444, -0.0941, 0.0387], [-0.1902, -0.0024, 0.3375, -0.2025, -0.1437, 0.0599, 0.1415], [0.0012, -0.0496, 0.1665, 0.045, -0.0824, -0.071, -0.0096], [0.2619, 0.2174, 0.158, 0.0547, -0.2383, -0.2375, -0.2161], [-0.2944, 0.3102, 0.2025, 0.3168, -0.0405, -0.061, -0.4337], [-0.1093, 0.0364, 0.18, 0.3821, -0.0583, -0.2657, -0.1653], [-0.0379, 0.3487, -0.029, 0.1331, -0.4252, -0.1898, 0.2001], [-0.1974, 0.4779, -0.134, -0.0376, -0.3361, 0.1761, 0.0511], [0.1707, 0.0274, 0.627, -0.0103, -0.3134, -0.0054, -0.496], [0.1774, -0.1357, 0.2123, -0.1456, 0.2975, -0.1975, -0.2084], [-0.2202, 0.3444, -0.1024, -0.0858, 0.1661, -0.1042, 0.0022], [-0.2707, -0.2679, -0.0515, 0.3019, 0.0652, 0.0498, 0.1733], [0.0839, 0.2855, -0.2563, 0.2093, 0.0319, -0.2645, -0.0898], [0.0571, 0.3643, -0.1074, 0.3111, -0.0469, -0.3394, -0.2389], [0.0318, -0.2106, 0.1003, 0.1221, 0.0752, -0.0958, -0.0231], [-0.1059, -0.1257, -0.3716, -0.0631, 0.2033, -0.0115, 0.4744], [-0.0643, -0.0797, -0.3225, 0.4868, -0.0153, 0.1298, -0.135], [-0.1806, -0.1043, -0.2424, 0.4738, -0.1744, 0.0503, 0.1776], [-0.0307, -0.6296, -0.2949, 0.4869, -0.1809, 0.296, 0.3533], [-0.1484, -0.2308, 0.1007, 0.3317, -0.6079, 0.2102, 0.3445], [0.0712, 0.1024, -0.0481, 0.1338, -0.2948, 0.0017, 0.0339], [0.1771, -0.3359, 0.0106, 0.0392, -0.2215, 0.5668, -0.2363], [0.5296, -0.1483, 0.1219, 0.0131, -0.4864, 0.2226, -0.2526], [0.6229, -0.0336, 0.3089, -0.1403, -0.4427, -0.1255, -0.1898], [0.0444, -0.1553, 0.3569, 0.0809, -0.5623, 0.084, 0.1515], [0.1918, -0.1132, 0.4865, -0.3334, -0.1311, 0.3054, -0.4061], [-0.3114, 0.542, 0.5129, -0.2737, -0.0202, 0.2656, -0.7152], [0.1743, 0.3113, 0.4072, -0.077, -0.3237, 0.2622, -0.7544], [0.3928, -0.0157, 0.4132, 0.4416, -0.3501, -0.1581, -0.7237], [0.0798, 0.6973, 0.2605, 0.0365, -0.4558, -0.118, -0.5003], [0.4812, 0.8865, -0.0013, -0.5304, -0.5248, 0.0658, -0.377], [-0.0275, 0.6821, -0.1039, -0.0638, -0.4463, 0.1039, -0.1446], [-0.0689, 0.0664, 0.417, -0.0131, -0.2705, 0.1108, -0.2418], [0.1601, 0.2923, 0.7652, -0.5464, -0.4195, 0.2961, -0.5478], [-0.0374, 0.4863, 0.4492, -0.2423, -0.4135, 0.1275, -0.3698], [0.2245, -0.0818, 0.1772, -0.0065, -0.3033, 0.112, -0.1221], [0.2341, 0.1706, 0.5782, -0.235, -0.3607, -0.0431, -0.3441], [0.2071, 0.788, 0.0342, -0.3291, -0.4323, 0.0271, -0.2952], [0.4021, 0.328, 0.2212, -0.2917, -0.6088, -0.0746, 0.0239], [0.1993, 0.3533, 0.6221, -0.1594, -0.7762, -0.19, -0.049], [0.1873, 0.5425, 0.2111, -0.3371, -0.5505, -0.1592, 0.1058], [-0.0108, 0.2329, 0.0742, -0.126, -0.2075, -0.1832, 0.2203], [-0.345, 0.4783, 0.0094, 0.0921, -0.0024, -0.0851, -0.1473], [0.1279, 0.0464, -0.1868, -0.1248, 0.0923, 0.1244, -0.0794], [0.3016, -0.2333, -0.1454, 0.0997, -0.223, -0.1022, 0.3027], [-0.058, 0.0985, -0.4727, 0.2743, -0.2582, 0.2707, 0.1453], [0.0202, 0.3671, -0.4604, 0.1573, -0.2559, 0.2303, -0.0587], [0.6515, 0.1611, -0.1774, -0.0616, -0.3232, -0.2581, 0.0077], [0.0854, -0.2663, 0.1792, 0.02, -0.3105, 0.1125, 0.1797], [0.1064, -0.3346, 0.255, 0.2612, -0.5229, 0.3936, -0.1587], [0.43, -0.416, 0.3824, 0.2378, -0.5468, 0.3752, -0.4628], [0.1819, -0.2826, 0.4215, -0.0343, -0.138, -0.065, -0.0836], [-0.2527, 0.1395, 0.2297, 0.0604, -0.2191, -0.2326, 0.2749], [0.318, -0.2117, 0.0141, -0.0381, -0.3955, 0.1107, 0.2026], [-0.0668, -0.3013, 0.0354, 0.0173, -0.263, 0.0792, 0.4993], [0.2381, -0.0172, -0.0803, -0.1146, -0.1041, -0.22, 0.2981], [0.0496, 0.1916, -0.362, 0.4928, -0.1708, -0.457, 0.2558], [-0.1229, -0.321, -0.025, 0.3961, -0.0467, -0.0517, 0.1712], [0.1089, -0.2246, -0.3514, 0.2875, 0.0536, -0.006, 0.1321], [0.1376, 0.0438, -0.759, 0.641, -0.1959, -0.0582, 0.1907], [0.3548, -0.2446, -0.6544, 0.1944, 0.0771, 0.0435, 0.2292], [-0.1542, 0.0321, -0.5285, 0.6739, -0.1065, 0.0111, 0.0721], [0.038, 0.095, -0.476, -0.1565, -0.2927, 0.6314, 0.1607], [0.2918, -0.1994, -0.4391, -0.4575, -0.4973, 0.7169, 0.5845], [0.2463, -0.0082, -0.3868, -0.0247, -0.5815, 0.404, 0.3508], [0.198, -0.1022, -0.3555, -0.3032, -0.5296, 0.9546, 0.1379], [0.0731, -0.3909, -0.3591, -0.1408, -0.5254, 0.8037, 0.5394], [0.2724, -0.3091, -0.2556, -0.2492, -0.5157, 0.5986, 0.4586], [0.1603, 0.0081, -0.0791, -0.3871, -0.517, 0.3818, 0.433], [0.1944, -0.0153, 0.0078, -0.3815, -0.5073, 0.3796, 0.3222], [0.101, -0.1777, 0.1542, -0.4209, -0.45, 0.5578, 0.2355], [-0.082, -0.216, 0.2199, -0.2936, -0.1277, 0.5271, -0.0277], [-0.0963, -0.3138, 0.0842, -0.0667, 0.1661, 0.5495, -0.323], [-0.1163, -0.3715, 0.0876, 0.373, 0.0128, 0.457, -0.4426], [-0.2266, -0.348, 0.0233, 0.7709, -0.0897, 0.2217, -0.3516], [-0.4293, -0.3055, -0.1058, 1.247, -0.2408, 0.079, -0.2446], [-0.4443, -0.3596, 0.0352, 1.1318, -0.2711, 0.3412, -0.4331], [-0.2017, -0.4072, 0.2133, 0.4581, 0.0619, 0.3825, -0.507], [0.069, -0.4659, 0.1412, 0.2912, 0.5138, -0.1039, -0.4453], [0.196, -0.49, -0.0893, 0.7223, 0.4721, -0.4193, -0.3918], [0.15, -0.3376, -0.3389, 0.8943, 0.2571, -0.3029, -0.322], [0.2192, -0.1157, -0.373, 0.5176, 0.3781, -0.3621, -0.2642], [0.4262, 0.0163, -0.3011, 0.096, 0.4233, -0.4281, -0.2326], [0.21, -0.1704, -0.2863, -0.0709, 0.9231, -0.3751, -0.2305], [-0.2211, -0.2495, -0.3797, -0.1688, 1.5808, -0.3076, -0.2542], [-0.2305, -0.1952, -0.4201, -0.3108, 1.6625, -0.2435, -0.2624], [0.1235, -0.277, -0.3321, -0.3528, 1.2722, -0.1934, -0.2405], [0.4406, -0.3436, -0.2947, -0.3528, 0.8911, -0.0971, -0.2435], [0.5338, -0.3755, -0.31, -0.3587, 0.8195, -0.0839, -0.2251], [0.5292, -0.3592, -0.3361, -0.3791, 1.045, -0.2721, -0.2276], [0.389, -0.2629, -0.33, -0.4023, 1.2034, -0.3483, -0.249], [0.1893, -0.2577, -0.3199, -0.4446, 1.2487, -0.1556, -0.2602], [0.0099, -0.275, -0.2816, -0.407, 1.0935, 0.0774, -0.2173]], "b": [-0.0003, -0.1025, -0.046, -0.3443, 0.8494, 0.1761, -0.5325], "range": [0, 12, 96], "unit": "ppm", "templates": {"Primary amide (benzamide-like)": [[7.85, "ortho Ar-H (2H)", 0.7], [7.5, "meta/para Ar-H (3H)", 1.0], [6.4, "amide NH2 (2H, broad)", 0.7]], "Ester": [[4.1, "OCH2 quartet", 0.7], [2.05, "COCH3 singlet", 1.0], [1.25, "CH3 triplet", 1.0]], "Alcohol (ethanol-like)": [[3.65, "CH2 quartet", 0.7], [2.6, "OH singlet", 0.3], [1.2, "CH3 triplet", 1.0]], "Ketone (acetone-like)": [[2.1, "CO(CH3)2 singlet (6H)", 1.0]], "Carboxylic acid": [[11.5, "COOH proton", 0.3], [2.35, "CH2 next to C=O", 0.7], [1.6, "CH2", 0.7], [0.95, "CH3 triplet", 1.0]], "Amine": [[2.7, "CH2-N", 0.7], [1.4, "NH2 broad", 0.5], [1.3, "CH2", 0.7], [0.9, "CH3", 1.0]], "Aromatic hydrocarbon": [[7.3, "Ar-H (5H)", 1.0], [2.35, "Ar-CH3", 1.0]]}}, "13C": {"classes": ["Primary amide (benzamide-like)", "Ester", "Ketone", "Alcohol (ethanol-like)", "Carboxylic acid", "Aromatic hydrocarbon"], "W": [[-0.2395, 0.1377, 0.1775, -0.0872, -0.1162, 0.1276], [-0.1668, 0.0507, 0.2286, -0.2304, -0.1028, 0.2208], [0.1171, -0.0014, 0.2822, -0.2546, -0.27, 0.1267], [0.2535, 0.1309, 0.4217, 0.0142, -0.6094, -0.211], [-0.065, 0.3651, 0.2043, 0.079, -0.533, -0.0504], [-0.1165, 0.7369, -0.2391, -0.3128, -0.1909, 0.1225], [-0.0101, 0.0315, -0.2244, -0.0932, 0.1582, 0.138], [0.3569, 0.0772, 0.0647, -0.0494, -0.495, 0.0455], [-0.0567, 0.1863, -0.1121, 0.1545, -0.3555, 0.1837], [0.1618, -0.1742, -0.1174, 0.1381, -0.3878, 0.3794], [0.1608, -0.14, 0.2876, -0.1221, -0.5518, 0.3656], [0.1619, 0.097, -0.1822, 0.0627, -0.3035, 0.1641], [0.0218, -0.2636, -0.0627, -0.0253, 0.1549, 0.175], [-0.1808, -0.1029, 0.0538, 0.1129, 0.0609, 0.0561], [-0.3659, 0.0654, -0.1189, 0.3965, -0.1751, 0.1981], [0.2691, 0.049, 0.2269, 0.0609, -0.3806, -0.2251], [0.3817, -0.0867, -0.2575, 0.1711, 0.1397, -0.3483], [0.3874, -0.212, -0.1502, 0.1252, -0.0379, -0.1126], [0.7787, -0.5236, 0.2362, -0.0546, -0.1932, -0.2435], [0.5188, -0.0055, 0.2254, -0.0354, -0.3732, -0.3302], [-0.1641, 1.2505, 0.1579, -0.2296, -0.6249, -0.3899], [0.4617, 0.3794, -0.0574, -0.031, -0.0271, -0.7256], [0.3927, -0.3572, 0.2319, 0.2009, 0.4863, -0.9547], [0.3733, 0.2116, 0.3784, 0.2629, -0.2733, -0.9528], [0.0582, 0.8803, 0.1786, 0.7453, -0.7894, -1.0731], [0.1857, 0.1567, 0.14, 0.7992, -0.1152, -1.1663], [0.1341, 0.2259, -0.2111, 0.6151, 0.1473, -0.9114], [-0.0237, 0.4287, -0.3829, 0.6718, -0.2605, -0.4333], [-0.0361, 0.1965, -0.326, 0.944, -0.3698, -0.4086], [-0.083, 0.4048, -0.204, 0.9839, -0.2055, -0.8962], [-0.0962, 0.4169, -0.1754, 0.6058, -0.3811, -0.37], [0.0041, 0.2054, -0.3082, -0.0202, -0.5966, 0.7154], [-0.2349, 0.5464, -0.0286, -0.2548, -0.526, 0.4979], [-0.3341, 0.3375, 0.1442, 0.0821, -0.4015, 0.1718], [-0.1939, 0.3747, -0.1481, 0.2163, -0.4718, 0.2228], [-0.0785, 0.4556, 0.0262, 0.0738, -0.5218, 0.0446], [-0.2131, 0.1781, 0.3106, 0.23, -0.4492, -0.0564], [-0.1626, 0.1662, 0.0222, 0.1776, -0.221, 0.0176], [0.0028, -0.0065, 0.0782, 0.2401, -0.3337, 0.019], [0.1372, -0.1006, 0.0374, 0.4111, -0.3354, -0.1497], [0.218, 0.2352, -0.0499, 0.0756, -0.1973, -0.2817], [-0.3214, 0.1119, 0.1105, 0.3428, -0.1557, -0.0881], [-0.025, -0.5521, 0.3669, 0.5797, -0.1541, -0.2154], [0.112, -0.0153, 0.1697, 0.2082, -0.0357, -0.439], [-0.3027, 0.0954, -0.1271, 0.2534, 0.2382, -0.1573], [-0.121, -0.3147, -0.1014, 0.6847, -0.0211, -0.1264], [-0.1391, -0.3437, 0.0228, 0.9788, -0.2199, -0.2988], [0.0512, -0.3936, 0.1701, 0.3275, -0.0803, -0.0749], [0.1219, 0.0594, -0.1037, -0.2407, -0.0288, 0.1919], [0.2384, -0.4352, -0.1775, -0.0844, -0.5967, 1.0554], [-0.273, -0.2388, -0.1442, -0.053, -0.3818, 1.0908], [0.1618, -0.2341, -0.4134, -0.3312, 0.0578, 0.7591], [-0.0749, -0.1803, 0.1427, -0.3014, 0.2096, 0.2042], [-0.0474, 0.0858, 0.2854, -0.3638, -0.2594, 0.2994], [0.0767, -0.2628, 0.2819, -0.2125, -0.182, 0.2986], [0.1607, -0.1454, -0.1222, 0.1415, -0.3382, 0.3036], [0.3044, -0.1545, -0.3407, -0.0437, -0.2735, 0.508], [-0.1838, -0.2928, 0.2056, 0.0907, -0.1785, 0.3587], [-0.4541, 0.0935, 0.1347, 0.3445, -0.3716, 0.2529], [0.0652, 0.4832, 0.0526, -0.2083, -0.557, 0.1642], [0.4843, 0.3955, 0.1609, -0.4774, -0.1478, -0.4156], [0.6916, -0.1261, 0.4004, -0.0844, 0.1296, -1.0111], [0.4342, 0.1197, 0.4236, -0.0327, 0.0954, -1.0402], [0.7693, 0.4059, 0.1141, -0.6845, 0.5689, -1.1738], [0.6413, 0.9599, 0.112, -0.8181, 0.4466, -1.3416], [0.6664, 1.2548, 0.1997, -1.0881, 0.4631, -1.4958], [0.6759, 1.3372, -0.3822, -1.4969, 1.5174, -1.6514], [1.0781, 1.5785, -0.4452, -1.7097, 1.1767, -1.6784], [0.9509, 1.3724, -0.2619, -1.6713, 1.1853, -1.5754], [0.5267, 1.1585, -0.1045, -1.5522, 1.3116, -1.3401], [0.4228, 0.4649, 0.3706, -1.4532, 1.2822, -1.0873], [0.3761, -0.0888, 0.7977, -1.3541, 1.4002, -1.1311], [0.0665, -0.3949, 1.2412, -1.1393, 1.4553, -1.2288], [-0.265, -0.3344, 1.0736, -0.8722, 1.2678, -0.8698], [-0.4709, -0.2529, 1.3886, -0.6569, 0.4644, -0.4723], [-0.4963, -0.3973, 2.1855, -0.5234, -0.3364, -0.4321], [-0.4653, -0.4566, 2.4182, -0.4319, -0.5138, -0.5506], [-0.4891, -0.4498, 2.3977, -0.4041, -0.4848, -0.5699], [-0.4949, -0.4218, 2.3798, -0.4794, -0.4359, -0.5478], [-0.4108, -0.4056, 2.3843, -0.6091, -0.3807, -0.578], [-0.3139, -0.2972, 2.1607, -0.6503, -0.3099, -0.5894], [-0.4268, -0.1563, 1.9469, -0.6357, -0.276, -0.452], [-0.6016, -0.2454, 2.0907, -0.6459, -0.3228, -0.2751], [-0.6481, -0.2446, 1.9512, -0.5349, -0.3383, -0.1854], [-0.604, -0.2468, 1.8116, -0.5187, -0.2331, -0.2091], [-0.4892, -0.2792, 1.5181, -0.5283, 0.0132, -0.2346], [-0.3408, -0.2849, 1.2041, -0.4839, 0.1148, -0.2093], [-0.2274, -0.2289, 1.0436, -0.3885, -0.0156, -0.1832]], "b": [-0.3108, -0.3282, -0.2242, 0.5576, 0.9236, -0.618], "range": [0, 220, 88], "unit": "ppm", "templates": {"Primary amide (benzamide-like)": [[168.0, "amide carbonyl C=O", 0.5], [134.4, "ipso aromatic C", 0.5], [131.2, "para aromatic CH", 0.8], [128.2, "meta aromatic CH (2C)", 1.0], [127.6, "ortho aromatic CH (2C)", 1.0]], "Ester": [[171.0, "ester carbonyl", 0.5], [60.5, "OCH2", 0.8], [21.0, "COCH3", 1.0], [14.2, "CH3", 0.9]], "Ketone": [[206.0, "ketone carbonyl", 0.5], [30.0, "CO(CH3)2", 1.0]], "Alcohol (ethanol-like)": [[58.0, "CH2OH", 0.9], [18.0, "CH3", 1.0]], "Carboxylic acid": [[180.0, "acid carbonyl", 0.5], [34.0, "CH2", 0.8], [18.5, "CH2", 0.8], [13.5, "CH3", 1.0]], "Aromatic hydrocarbon": [[137.8, "ipso aromatic C", 0.5], [129.0, "aromatic CH", 1.0], [128.2, "aromatic CH", 1.0], [125.4, "para aromatic CH", 0.8], [21.3, "Ar-CH3", 1.0]]}}, "XRD": {"classes": ["Cubic", "Tetragonal", "Hexagonal", "Orthorhombic", "Monoclinic", "Trigonal / triclinic"], "W": [[0.1845, -0.3301, -0.4073, 0.4471, 0.2075, -0.1017], [0.3007, -0.391, -0.7622, 0.3689, 0.2489, 0.2347], [0.8168, -0.6957, 0.0754, -0.3002, 0.6677, -0.5639], [0.0593, 0.1414, 1.0025, -0.5027, 0.073, -0.7735], [-0.3912, 0.0594, 0.4842, -0.2856, -0.2886, 0.4218], [0.4751, -0.3478, 0.1268, -0.0546, -0.3873, 0.1878], [0.6628, 0.0305, -0.3321, -0.2854, -0.6365, 0.5607], [-0.403, -0.3231, 0.8475, 0.2835, -0.4038, -0.0012], [-0.8737, 0.0452, 0.9364, 0.2102, -0.193, -0.1251], [0.4998, 0.0183, -1.2305, 0.3269, -0.2606, 0.6462], [-0.0062, 0.0163, -1.1507, 1.0902, -0.2374, 0.2879], [-0.693, -0.3712, 0.6048, -0.0081, 0.1611, 0.3065], [-0.5495, 0.3319, 0.4327, -0.2788, 0.0134, 0.0503], [-0.2819, 0.3861, 0.0895, -0.3963, 0.0668, 0.1357], [-0.7552, -0.0715, 0.5985, -0.0371, -0.0266, 0.292], [0.1669, 0.2075, 0.2421, -0.0109, 0.018, -0.6236], [0.0222, 0.3172, -0.6171, -0.025, 0.0225, 0.2803], [-0.1708, -0.033, -0.1203, 0.0463, 0.1029, 0.175], [0.194, -0.1225, -0.2285, 0.1671, 0.508, -0.5181], [0.2012, -0.8254, 0.1205, 0.3588, -0.1208, 0.2657], [-0.3099, -1.2127, 0.6851, 0.0157, 0.2127, 0.6091], [0.0986, -0.8941, 0.0495, 0.3676, 0.7513, -0.3729], [0.2242, -0.5619, -0.7529, 0.1419, 0.4403, 0.5084], [-0.3793, 0.0873, -0.811, 0.2888, 0.501, 0.3134], [-0.2819, -0.1619, -0.188, 0.1173, 0.2087, 0.3057], [0.0528, -0.426, -0.0807, 0.0974, 0.1369, 0.2196], [-0.2075, 0.1922, -0.4032, 0.1819, 0.3856, -0.1489], [0.1793, 0.4345, -0.4816, -0.3485, 0.0439, 0.1725], [-0.6301, -0.5003, 0.3514, -0.0848, 0.3628, 0.5009], [0.1308, -0.2967, 0.0716, -0.0587, 0.5739, -0.421], [-0.1992, -0.8037, -0.5109, 0.6359, 0.4571, 0.4208], [-0.3375, -0.1157, -0.3377, 0.0526, -0.0169, 0.7552], [0.0432, -0.5822, -0.166, -0.0438, 0.1009, 0.648], [-0.0713, 0.855, -0.4221, -0.1659, -0.1945, -0.0013], [-0.1926, 0.5879, -0.5326, 0.4693, -0.654, 0.3219], [-0.2159, -0.6011, 0.4445, 0.1225, 0.1126, 0.1373], [-0.7127, -0.0458, -0.3773, 0.2757, 0.4367, 0.4235], [0.3876, -0.1653, -0.7964, -0.2885, 0.567, 0.2956], [-0.2007, -0.4964, -0.7782, 0.6413, 0.3285, 0.5056], [-0.8217, -0.1447, 0.01, 0.3553, -0.4051, 1.0062], [-0.1318, -1.0717, 0.1877, 0.7499, -0.5056, 0.7715], [0.1093, -0.4533, 0.0301, -0.3748, 0.1833, 0.5053], [-0.3479, 0.3165, -0.5265, 0.1504, 0.4837, -0.0762], [0.5323, -0.5764, -1.3846, 0.0813, 0.3213, 1.0261], [0.0513, -0.3096, -0.6919, 0.2257, 0.2992, 0.4253], [-1.0805, -0.7575, 0.0239, 0.0195, 0.0859, 1.7087], [-0.5056, -0.2766, -0.0773, -0.594, 1.1162, 0.3374], [-0.3287, 0.6721, 0.126, -0.085, 0.021, -0.4054], [0.3243, -1.1869, -0.3385, 0.5757, 0.3454, 0.28], [0.1523, -0.8361, -0.8326, 0.0118, 0.8528, 0.6519], [-0.7121, 0.4356, -0.4799, 0.5266, 0.0854, 0.1444], [-0.4179, 0.2445, 0.1412, 0.4198, -0.3858, -0.0017], [-0.2691, 0.6516, -0.2153, 0.2747, -0.3139, -0.1281], [-0.3907, 0.5816, -0.2294, 0.2597, -0.0754, -0.1458], [0.7027, -0.2189, -0.1554, 0.4591, -0.4156, -0.372], [0.3619, 0.4551, -0.5286, 0.2071, -0.5656, 0.0702], [-0.216, 0.1875, -0.0395, -0.3655, 0.0535, 0.3801], [-0.3733, -0.6964, 0.4254, 0.3359, 0.6592, -0.3507], [-0.2469, -0.6916, 1.2177, -0.17, -0.0615, -0.0478], [-0.1744, -0.5701, 0.787, 0.0973, 0.0927, -0.2324], [0.2356, -0.4571, -0.0603, 0.1175, 0.6414, -0.4772], [0.5335, -0.1133, 0.0553, -0.3522, -0.1227, -0.0006], [0.5464, -0.3699, 0.4897, -0.5859, -0.094, 0.0138], [0.1199, -0.9511, 0.2171, -0.0555, 0.6782, -0.0085], [-0.3858, -0.7807, -0.1389, 0.6806, -0.0137, 0.6386], [-0.5937, -0.7822, -0.1495, 1.1336, -0.418, 0.8099], [0.0926, -0.9852, 0.2385, 0.1737, 0.5553, -0.075], [0.3146, -0.4759, -0.2438, 0.0352, 0.2477, 0.1222], [-0.3959, 0.2769, -0.2535, 0.0854, 0.1224, 0.1647], [-0.5466, 0.0598, 0.3168, -0.3422, 0.4331, 0.0791], [-0.3013, -0.121, 0.0479, 0.5276, 0.1764, -0.3295], [-0.378, 0.3099, -0.3175, 0.6539, -0.1326, -0.1357], [-0.1957, -0.0065, 0.0107, -0.0131, 0.2433, -0.0386], [-0.1687, -0.2383, 0.3265, 0.1609, 0.2238, -0.3042], [-0.1335, 0.2619, -0.4627, 0.1985, 0.2715, -0.1357], [0.1107, 0.6305, -0.3796, -0.3437, 0.1796, -0.1976], [0.1575, -0.0321, 0.4352, -0.1373, -0.3519, -0.0714], [-0.1741, 0.0531, 0.2477, 0.0058, -0.3269, 0.1943], [0.3836, -0.4221, 0.1845, -0.0825, -0.1932, 0.1298], [-0.2375, -0.2091, -0.1296, -0.0646, 0.9219, -0.2811], [-1.1448, 0.6329, 0.7326, 0.0811, -0.0407, -0.2611], [-0.6495, 0.0452, 0.667, -0.0621, -0.0703, 0.0697], [-0.4204, 0.5006, -0.2556, -0.4268, 0.4789, 0.1233], [-0.8282, 0.7558, -0.0253, 0.062, 0.1573, -0.1215], [0.3633, -0.0901, 0.1444, 0.1917, -0.5039, -0.1055], [0.8148, -0.1063, 0.1852, -0.0205, -0.5986, -0.2746], [0.6274, 0.0036, 0.2575, -0.2206, -0.3406, -0.3273], [1.1268, -0.1188, -0.3346, -0.4875, 0.1255, -0.3115], [1.2532, -0.4115, -0.6547, 0.1646, -0.0314, -0.3202], [0.4089, -0.5276, -0.3562, 0.7373, 0.0345, -0.2969], [-0.2713, 0.4283, -0.2599, 0.5013, -0.1071, -0.2912], [-0.0447, 0.4333, 0.1725, -0.4113, 0.1402, -0.29], [0.5356, -0.2479, 0.1645, 0.1248, -0.2889, -0.288], [0.6163, -0.3366, 0.0993, 0.4721, -0.7023, -0.1488], [0.4216, -0.2945, 0.1616, 0.2936, -0.3836, -0.1986], [0.7476, -0.2398, -0.0378, 0.2103, -0.208, -0.4724], [0.8095, 0.5826, 0.1322, -0.2771, -0.7354, -0.5117], [0.3355, 0.3821, 0.0584, -0.119, -0.3672, -0.2899], [0.4983, 0.266, -0.0852, 0.0366, -0.4728, -0.2428], [0.2828, 0.1362, 0.3558, 0.1377, -0.5734, -0.3391], [0.0538, -0.0444, 0.7052, 0.0135, -0.3514, -0.3766], [0.3454, 0.1906, -0.277, 0.1003, -0.1149, -0.2444], [1.0217, 0.4959, -0.3015, -0.4228, -0.5376, -0.2558], [1.5927, 0.2502, -0.33, -0.5546, -0.8484, -0.1098], [1.0382, -0.0868, -0.5765, -0.526, 0.2354, -0.0842], [0.1797, 0.7248, -0.5383, -0.2541, 0.1277, -0.2399], [0.0024, 0.2773, -0.255, 0.733, -0.5183, -0.2394], [-0.1129, -0.0064, 0.1567, 0.6872, -0.5082, -0.2164], [-0.2792, 0.2715, 0.4578, -0.022, -0.085, -0.3432], [-0.4965, 0.4198, 0.1646, 0.2624, 0.0439, -0.3942], [-0.6268, 0.633, 0.2644, 0.0029, 0.0327, -0.3063], [-0.5075, 0.1585, 0.7175, 0.0479, -0.3146, -0.1019], [-0.2928, -0.3808, 0.7493, 0.5743, -0.4988, -0.1511], [-0.3518, -0.2899, 1.1301, 0.1507, -0.4238, -0.2154], [-0.0858, -0.0442, 0.5825, 0.1604, -0.4188, -0.1941], [0.4937, 0.1079, 0.1145, -0.0708, -0.3927, -0.2526], [0.4862, 0.1599, 0.2761, -0.1183, -0.5758, -0.2281], [0.1575, 0.1005, 0.1248, 0.2371, -0.4452, -0.1747], [0.2464, -0.0073, -0.0705, 0.3401, -0.3188, -0.1899], [-0.1329, 0.0637, 0.0722, 0.0937, 0.1504, -0.2471], [-0.6819, -0.0707, -0.6804, 0.801, 0.9482, -0.3162], [-0.4514, 0.9164, -0.603, 0.1189, 0.3238, -0.3048], [-0.2971, 0.761, 0.1067, 0.0922, -0.4197, -0.2431], [-0.3164, 0.0648, 0.3873, 0.4937, -0.4018, -0.2275], [0.1724, 0.0603, 0.1338, 0.1366, -0.3388, -0.1644], [-0.0391, 0.0587, 0.1323, 0.3167, -0.3278, -0.1408], [-0.0007, 0.0863, 0.2372, 0.0997, -0.2585, -0.164], [-0.1604, 0.1446, 0.5889, -0.1287, -0.2806, -0.1638], [-0.1491, 0.447, 0.3161, -0.1128, -0.3094, -0.1918], [0.1868, 0.424, -0.1049, -0.1486, -0.1809, -0.1763], [0.3605, 0.1037, -0.3518, 0.1791, -0.1588, -0.1326], [0.1724, 0.1364, -0.2448, 0.1227, -0.0915, -0.0952], [0.0559, 0.1108, -0.0604, -0.098, 0.098, -0.1064], [-0.2102, 0.3176, -0.1561, 0.0937, 0.0694, -0.1143], [-0.2268, 0.4695, -0.1488, -0.1291, 0.1456, -0.1105], [-0.0683, 0.3338, 0.1645, -0.2184, -0.1196, -0.0921], [-0.1281, 0.4336, 0.2752, -0.1501, -0.3548, -0.0759], [-0.1311, 0.1226, 0.279, 0.0998, -0.2932, -0.0772], [-0.1297, -0.2255, -0.1066, 0.509, 0.0527, -0.0999], [-0.1584, -0.1988, -0.3413, 0.4697, 0.3363, -0.1074], [-0.1058, 0.1624, -0.199, -0.001, 0.2513, -0.1079], [0.0777, 0.2333, -0.1041, -0.1644, 0.0638, -0.1062], [0.3384, -0.0669, -0.1017, -0.1135, 0.0456, -0.1019], [0.5185, -0.1745, -0.0802, -0.1876, 0.0414, -0.1175], [0.1082, -0.0848, -0.1722, 0.3497, -0.1063, -0.0945], [-0.4538, 0.0834, -0.3474, 0.7769, 0.0307, -0.0898], [-0.4862, 0.0073, 0.0938, 0.3412, 0.1387, -0.0949], [-0.2564, -0.3379, 0.5314, 0.1596, 0.0136, -0.1104], [0.0892, -0.2436, 0.2099, 0.0427, -0.0007, -0.0975], [0.0976, -0.0782, -0.1256, -0.0255, 0.1826, -0.0509]], "b": [0.5751, 0.9763, 0.5722, -0.2511, -0.1081, -1.7644], "range": [5, 80, 150], "unit": "deg 2theta", "templates": {"Cubic": [], "Tetragonal": [], "Hexagonal": [], "Orthorhombic": [], "Monoclinic": [], "Trigonal / triclinic": []}}};
 const SAMPLES={IR:[[3369,.9],[3177,.71],[3066,.3],[1661,.96],[1626,.79],[1579,.81],[1495,.36],[1460,.4],[1405,.74],[771,.6],[685,.5]],
 "1H":[[7.85,.7],[7.5,1],[6.4,.7]],"13C":[[168,.5],[134.4,.5],[131.2,.8],[128.2,1],[127.6,1]],
 XRD:[[30.2,.6],[35.5,1],[43.1,.5],[57,.6],[62.6,.7]]};
-let last=null;
-function setQ(t){document.getElementById('q').value=t}
-function sample(m){document.getElementById('mod').value=m;document.getElementById('data').value=SAMPLES[m].map(p=>p.join(', ')).join('\n');document.getElementById('status').textContent='Sample loaded: '+m}
-function intent(q){q=q.toLowerCase();
- if(/purity|pure|impurit/.test(q))return'purity';
- if(/functional|group/.test(q))return'groups';
- if(/structure|fragment|elucidat/.test(q))return'structure';
- if(/assign/.test(q))return'assign';
- if(/compound|identify|identification|what is|phase|material/.test(q))return'compound';
- if(/peak/.test(q))return'peaks';
- return'compound';}
-function detectMod(peaks,text){const s=document.getElementById('mod').value;if(s!=='auto')return s;
- const t=(text||'').toLowerCase();
- if(/xrd|2θ|2theta|diffraction/.test(t))return'XRD';
- if(/13c|carbon-13|carbon 13/.test(t))return'13C';
- if(/1h|proton|hnmr/.test(t))return'1H';
- const mx=Math.max(...peaks.map(p=>p[0]));
- if(mx>400)return'IR'; if(mx>90)return'13C'; if(mx>15)return'XRD'; return'1H';}
+const META={
+ IR:{label:"IR",unit:"cm⁻¹",c1:"#f43f5e",c2:"#f97316",grad:"linear-gradient(90deg,#f43f5e,#f97316)",dec:0},
+ "1H":{label:"¹H NMR",unit:"ppm",c1:"#9333ea",c2:"#ec4899",grad:"linear-gradient(90deg,#9333ea,#ec4899)",dec:2},
+ "13C":{label:"¹³C NMR",unit:"ppm",c1:"#0d9488",c2:"#0891b2",grad:"linear-gradient(90deg,#0d9488,#0891b2)",dec:1},
+ XRD:{label:"XRD",unit:"° 2θ",c1:"#d97706",c2:"#eab308",grad:"linear-gradient(90deg,#d97706,#eab308)",dec:1}};
+let selectedMod="auto",last=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=(mod,v)=>Number(v).toFixed(META[mod].dec);
+
+/* ---------- question intent: answer ONLY what was asked ---------- */
+function intent(q){q=String(q||"").toLowerCase();
+ if(/database|reference match|match against|search.?match|cif|phase match/.test(q))return"match";
+ if(/purity|pure|impurit/.test(q))return"purity";
+ if(/functional|group/.test(q))return"groups";
+ if(/structure|fragment|elucidat/.test(q))return"structure";
+ if(/assign/.test(q))return"assign";
+ if(/compound|identify|identification|what is|phase|material/.test(q))return"compound";
+ if(/peak/.test(q))return"peaks";
+ return"compound";}
+
+function detectMod(peaks,text){if(selectedMod!=="auto")return selectedMod;
+ const t=" "+String(text||"").toLowerCase().replace(/[\u2212\u2013\u2014]/g,"-").replace(/[_/]+/g," ")+" ";
+ const count=re=>(t.match(re)||[]).length;
+ const score={
+  IR: 3*count(/\bft-?ir\b|\binfrared\b/g)+2*count(/\bir\b/g)+3*count(/cm\s*(?:-1|\u207b\u00b9|\^-1)/g)+2*count(/\bwavenumber/g),
+  XRD:3*count(/\bxrd\b|\bx-ray diffraction\b|\bpowder diffraction\b/g)+2*count(/2\s*(?:\u03b8|theta)/g)+count(/\bdiffraction\b|\bcrystallograph/g),
+  "13C":3*count(/13\s*c\b|carbon-13|\u00b9\u00b3c/g)+count(/\b13c nmr\b/g),
+  "1H":3*count(/1\s*h\s*nmr\b|proton nmr|\u00b9h nmr/g)};
+ let best=null,bs=0;
+ for(const[k,v]of Object.entries(score))if(v>bs){bs=v;best=k;}
+ if(best&&bs>=2)return best;
+ const vals=(peaks||[]).map(p=>p[0]).filter(Number.isFinite);
+ const mx=vals.length?Math.max(...vals):0;
+ if(mx>400)return"IR";if(mx>90)return"13C";if(mx>15)return"XRD";return"1H";}
+/* ---------- parsing ---------- */
 function parseNumbers(text,mod){
  const rows=[];let xy=[];
- for(const line of text.split(/\n/)){const n=(line.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
-  if(n.length>=2)xy.push([n[0],n[1]]); else if(n.length===1)rows.push([n[0],1]);}
- if(xy.length>60){ // full spectrum -> peak pick
+ text=String(text).replace(/cm\s*(?:-1|⁻¹|\^-1)/gi," ").replace(/\bppm\b/gi," ").replace(/°\s*2\s*(?:θ|theta)/gi," ");
+ for(const line of text.split(/\n/)){if(/^\s*(##|#|\/\/|_)/.test(line))continue;const n=(line.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
+  if(n.length>=2)xy.push([n[0],n[1]]);else if(n.length===1)rows.push([n[0],1]);}
+ if(xy.length>60){ /* full spectrum -> peak picking */
    xy.sort((a,b)=>a[0]-b[0]);const ys=xy.map(p=>p[1]),mx=Math.max(...ys),mn=Math.min(...ys);
    const peaks=[];for(let i=2;i<xy.length-2;i++){const y=ys[i];
      if(y>ys[i-1]&&y>=ys[i+1]&&y>mn+0.12*(mx-mn))peaks.push([xy[i][0],(y-mn)/(mx-mn)]);}
-   // merge close
-   const out=[];for(const p of peaks){if(out.length&&Math.abs(p[0]-out[out.length-1][0])<(mod==='IR'?25:mod==='XRD'?.6:mod==='13C'?2:.15)){if(p[1]>out[out.length-1][1])out[out.length-1]=p;}else out.push(p);}
+   const out=[];for(const p of peaks){
+     if(out.length&&Math.abs(p[0]-out[out.length-1][0])<(mod==="IR"?25:mod==="XRD"?.6:mod==="13C"?2:.15)){
+       if(p[1]>out[out.length-1][1])out[out.length-1]=p;}else out.push(p);}
    return out;}
  let peaks=xy.length?xy:rows;
- // document text: keep plausible peak values, dedupe
- const seen=new Set();peaks=peaks.filter(p=>{const k=Math.round(p[0]*10);if(seen.has(k))return false;seen.add(k);return true;});
- return peaks;}
-async function unzipText(buf){ // PPTX: read slide XML text
- const dv=new DataView(buf),u8=new Uint8Array(buf);let out='';
+ const seen=new Set();
+ return peaks.filter(p=>{const k=Math.round(p[0]*10);if(seen.has(k))return false;seen.add(k);return true;});}
+
+async function unzipText(buf){ /* PPTX: read slide XML text */
+ const dv=new DataView(buf),u8=new Uint8Array(buf);let out="";
  for(let i=0;i<u8.length-30;i++){if(dv.getUint32(i,true)!==0x04034b50)continue;
   const method=dv.getUint16(i+8,true),csize=dv.getUint32(i+18,true),nlen=dv.getUint16(i+26,true),elen=dv.getUint16(i+28,true);
   const name=new TextDecoder().decode(u8.slice(i+30,i+30+nlen));
   const start=i+30+nlen+elen,data=u8.slice(start,start+csize);
   if(/ppt\/slides\/slide\d+\.xml/.test(name)){let txt;
    if(method===0)txt=new TextDecoder().decode(data);
-   else{const ds=new DecompressionStream('deflate-raw');txt=await new Response(new Blob([data]).stream().pipeThrough(ds)).text();}
-   out+=' '+[...txt.matchAll(/<a:t>([^<]+)<\/a:t>/g)].map(m=>m[1]).join(' ');}
+   else{const ds=new DecompressionStream("deflate-raw");txt=await new Response(new Blob([data]).stream().pipeThrough(ds)).text();}
+   out+=" "+[...txt.matchAll(/<a:t>([^<]+)<\/a:t>/g)].map(m=>m[1]).join(" ");}
   i=start+csize-1;}
  return out;}
-async function pdfText(buf){const u8=new Uint8Array(buf);let out=new TextDecoder('latin1').decode(u8);
- const streams=[...out.matchAll(/stream\r?\n([\s\S]*?)\r?\nendstream/g)];
- for(const s of streams){try{const bytes=Uint8Array.from(s[1],c=>c.charCodeAt(0));
-   const ds=new DecompressionStream('deflate');
-   const txt=await new Response(new Blob([bytes]).stream().pipeThrough(ds)).text();
-   out+=' '+[...txt.matchAll(/\(([^)]*)\)\s*Tj/g)].map(m=>m[1]).join(' ');}catch(e){}}
- return out;}
-function docPeaks(text,mod){ // extract peak-like numbers from document text
- const nums=[...text.matchAll(/\d+(?:\.\d+)?/g)].map(m=>parseFloat(m[0]));
- let cand=[];
- if(mod==='IR')cand=nums.filter(n=>n>=450&&n<=3800&&Number.isInteger(n));
- else if(mod==='13C')cand=nums.filter(n=>n>=10&&n<=220&&String(n).includes('.'));
- else if(mod==='1H')cand=nums.filter(n=>n>=0.5&&n<=12&&String(n).includes('.'));
- else cand=nums.filter(n=>n>=8&&n<=80&&String(n).includes('.'));
- const seen=new Set();return cand.filter(n=>{if(seen.has(n))return false;seen.add(n);return true;}).slice(0,40).map(n=>[n,0.8]);}
+
+const _scriptCache={};
+function loadScript(src){if(_scriptCache[src])return _scriptCache[src];
+ _scriptCache[src]=new Promise((res,rej)=>{const el=document.createElement("script");
+  el.src=src;el.onload=()=>res();el.onerror=()=>rej(new Error("Could not load "+src));
+  document.head.appendChild(el);});
+ return _scriptCache[src];}
+
+async function ocrCanvas(canvas,onStatus,label){
+ await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+ if(onStatus)onStatus("OCR reading "+label+"… (first run downloads the OCR engine)");
+ const r=await Tesseract.recognize(canvas,"eng");
+ return (r&&r.data&&r.data.text)||"";}
+
+async function cleanPdfFallback(buf){ /* last resort: ONLY literal text strings inside
+   inflated BT..ET content streams. Raw file bytes are NEVER used as text. */
+ const u8=new Uint8Array(buf);
+ let hay="";for(let i=0;i<u8.length;i+=8192)hay+=String.fromCharCode(...u8.subarray(i,i+8192));
+ const find=(needle,from)=>hay.indexOf(needle,from); /* byte search only; hay is never used as text */
+ const decodeLit=str=>{ /* PDF literal string body -> readable text or "" */
+  let bytes=[];for(let i=0;i<str.length;i++){const c=str[i];
+   if(c==="\\"&&i+1<str.length){const n=str[++i];
+    bytes.push(n==="n"?10:n==="r"?13:n==="t"?9:n.charCodeAt(0));}
+   else bytes.push(c.charCodeAt(0)&255);}
+  let t="";
+  if(bytes.length>3&&bytes.filter((b,i)=>i%2===0&&b===0).length>bytes.length/4)
+   t=bytes.filter((_,i)=>i%2===1).map(b=>String.fromCharCode(b)).join(""); /* UTF-16BE-ish */
+  else t=bytes.map(b=>String.fromCharCode(b)).join("");
+  const printable=[...t].filter(c=>c>=" "&&c<="~").length;
+  return t.length&&printable/t.length>0.95?t.replace(/[^ -~]/g," "):"";};
+ let out="",pos=0;
+ while(true){const si=find("stream",pos);if(si<0)break;
+  let st=si+6;if(u8[st]===13)st++;if(u8[st]===10)st++;
+  const ei=find("endstream",st);if(ei<0)break;
+  let en=ei;while(en>st&&(u8[en-1]===10||u8[en-1]===13))en--;
+  const raw=u8.slice(st,en);pos=ei+9;
+  const dict=hay.slice(Math.max(0,si-700),si);
+  if(!/FlateDecode/.test(dict)||/DCTDecode|JPXDecode|CCITTFaxDecode|\/Image|FontFile|ObjStm|XRef/.test(dict))continue;
+  if(raw.length>2000000)continue; /* content streams are small; images/fonts are not text */
+  let txt="";try{const ds=new DecompressionStream("deflate");
+   txt=await new Response(new Blob([raw]).stream().pipeThrough(ds)).text();}
+  catch(e){continue;} /* not a flate stream (image/font/binary): skip entirely */
+  if(txt.length>2000000||!/\bBT\b/.test(txt.slice(0,5000))||!/\bT[jJ]\b/.test(txt))continue;
+  for(const m of txt.matchAll(/\((?:\\.|[^()\\])*\)\s*Tj/g))out+=" "+decodeLit(m[0].slice(1,m[0].lastIndexOf(")")));
+  for(const m of txt.matchAll(/\[((?:\\.|[^\]])*)\]\s*TJ/g))
+   for(const q of m[1].matchAll(/\((?:\\.|[^()\\])*\)/g))out+=" "+decodeLit(q[0].slice(1,-1));}
+ return out.replace(/\s+/g," ").trim();}
+
+async function pdfExtract(buf,onStatus){ /* returns {text, method} — real text layer via
+   PDF.js (handles ToUnicode/Canva glyph fonts); OCR only if the text layer is sparse. */
+ try{
+  await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+  pdfjsLib.GlobalWorkerOptions.workerSrc=
+   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;
+  let text="",perPage=[];
+  for(let i=1;i<=pdf.numPages;i++){
+   if(onStatus)onStatus("Reading PDF text — page "+i+" of "+pdf.numPages+"…");
+   const page=await pdf.getPage(i),tc=await page.getTextContent();
+   const pt=tc.items.map(it=>it.str+(it.hasEOL?"\n":" ")).join("");
+   perPage.push(pt);text+="\n"+pt;}
+  text=text.trim();
+  const letters=(text.match(/[A-Za-z]/g)||[]).length;
+  if(letters>=300)return{text,method:"PDF text layer ("+pdf.numPages+" pages)"};
+  /* scanned / image-heavy: OCR the pages with the least text (max 8) */
+  const order=perPage.map((t,i)=>[t.replace(/\s/g,"").length,i]).sort((a,b)=>a[0]-b[0])
+                     .slice(0,Math.min(8,pdf.numPages)).map(x=>x[1]).sort((a,b)=>a-b);
+  let ocr="";
+  for(const idx of order){
+   const page=await pdf.getPage(idx+1),vp=page.getViewport({scale:1.7});
+   const cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
+   await page.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
+   ocr+="\n"+await ocrCanvas(cv,onStatus,"PDF page "+(idx+1)+" of "+pdf.numPages);}
+  return{text:(text+"\n"+ocr).trim(),method:"OCR of scanned PDF pages"};
+ }catch(e){
+  const t=await cleanPdfFallback(buf);
+  if(t)return{text:t,method:"PDF text strings (offline fallback)"};
+  throw new Error("could not extract readable text from this PDF — it may be scanned images; "+
+   "check your connection (PDF/OCR engines load once) or paste the written peak values");}}
+
+async function imageOCR(file,onStatus){
+ const bmp=await createImageBitmap(file);
+ const scale=Math.min(1,2000/Math.max(bmp.width,bmp.height))||1;
+ const cv=document.createElement("canvas");
+ cv.width=Math.round(bmp.width*scale);cv.height=Math.round(bmp.height*scale);
+ cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+ return{text:await ocrCanvas(cv,onStatus,"the spectrum image"),method:"OCR of spectrum image"};}
+
+function docPeaks(text,mod){ /* written peak values from document text.
+   A number counts only with spectral context (unit, range, peak/band words nearby),
+   so years, page numbers, dimensions and ordinals (1°, 2°) never become peaks. */
+ const t=String(text||"").replace(/[−–—]/g,"-").replace(/⁻¹/g,"-1").replace(/,/g,"");
+ const unit={IR:/cm\s*-1|wavenumber/i,"1H":/ppm/i,"13C":/ppm/i,XRD:/2\s*(?:θ|theta)|°|degrees|d-spacing/i}[mod];
+ const kw=/peak|band|stretch|bend|shift|frequency|approx|around|near|signal|resonance|reflection|position/i;
+ const inRange=n=>mod==="IR"?(n>=450&&n<=4000&&Number.isInteger(n))
+  :mod==="13C"?(n>=5&&n<=230):mod==="1H"?(n>=0.3&&n<=14):(n>=5&&n<=90);
+ const scored=new Map();
+ const add=(n,score)=>{if(!inRange(n))return;
+   if(mod==="IR"&&n>=1900&&n<=2099&&score<6)return; /* year, not a band (direct cm-1 only) */
+   scored.set(n,Math.max(scored.get(n)||0,score));};
+ for(const m of t.matchAll(/(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/g)){ /* ranges: 1680-1630 cm-1 */
+  const ctx=t.slice(Math.max(0,m.index-50),m.index+m[0].length+30);
+  const sc=(unit.test(ctx)?3:0)+(kw.test(ctx)?2:0);
+  if(sc>=2){add(parseFloat(m[1]),sc);add(parseFloat(m[2]),sc);}}
+ for(const m of t.matchAll(/\d+(?:\.\d+)?/g)){
+  const n=parseFloat(m[0]),after=t.slice(m.index+m[0].length,m.index+m[0].length+14);
+  if(/^\s*°\s*(vs|amide|primary|secondary|tertiary)/i.test(after))continue; /* 1°/2° amide */
+  if(/^\s*%/.test(after))continue;
+  if(/^\s*[HC]\b/.test(after)&&(n===1||n===13))continue; /* 1H / 13C isotope label, not a peak */
+  if(/^\s*(mg|g|kg|ml|l|mm|cm(?!\s*-1)|pages?|samples?|years?|min|sec|s\b)/i.test(after))continue; /* mass/volume/page, not a peak */
+  const ctx=t.slice(Math.max(0,m.index-50),m.index+m[0].length+30);
+  let sc=(unit.test(ctx)?3:0)+(kw.test(ctx)?2:0);
+  if(unit.test(after))sc+=3; /* number directly followed by its unit */
+  if(/~\s*$/.test(t.slice(Math.max(0,m.index-3),m.index)))sc+=1;
+  if(sc>=2)add(n,sc);}
+ let cand=[...scored.entries()];
+ if(cand.length===0){ /* no context peaks at all: fall back to in-range numbers, still no years */
+  const seen=new Set();
+  cand=[...t.matchAll(/\d+(?:\.\d+)?/g)].map(m=>parseFloat(m[0]))
+   .filter(n=>inRange(n)&&!(mod==="IR"&&n>=1900&&n<=2099))
+   .filter(n=>!seen.has(n)&&seen.add(n)).map(n=>[n,0]);}
+ return cand.sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,40)
+            .map(([n])=>[n,0.8]).sort((a,b)=>a[0]-b[0]);}
+
+/* ---------- trained model (weights embedded above) ---------- */
 function featurize(mod,peaks){const[lo,hi,bins]=MODEL[mod].range,f=new Array(bins).fill(0);
- for(const[pos,h]of peaks){if(pos<lo||pos>hi)continue;const b=Math.min(bins-1,Math.floor((pos-lo)/(hi-lo)*bins));
-  const v=Math.min(h,1.5);f[b]=Math.max(f[b],v);if(b>0)f[b-1]=Math.max(f[b-1],v*.45);if(b<bins-1)f[b+1]=Math.max(f[b+1],v*.45);}return f;}
+ for(const[pos,h]of peaks){if(pos<lo||pos>hi)continue;
+  const b=Math.min(bins-1,Math.floor((pos-lo)/(hi-lo)*bins)),v=Math.min(h,1.5);
+  f[b]=Math.max(f[b],v);if(b>0)f[b-1]=Math.max(f[b-1],v*.45);if(b<bins-1)f[b+1]=Math.max(f[b+1],v*.45);}
+ return f;}
+
 function predict(mod,peaks){const m=MODEL[mod],f=featurize(mod,peaks);
  const z=m.classes.map((c,j)=>m.b[j]+f.reduce((s,v,i)=>s+v*m.W[i][j],0));
  const mx=Math.max(...z),e=z.map(v=>Math.exp(v-mx)),sum=e.reduce((a,b)=>a+b,0);
  return m.classes.map((c,j)=>[c,Math.round(e[j]/sum*1000)/10]).sort((a,b)=>b[1]-a[1]);}
-function assignments(mod,peaks){const tol={IR:45,'1H':.35,'13C':4,XRD:1.2}[mod];const lib=[];
- for(const[c,bands]of Object.entries(MODEL[mod].templates))for(const[p,a]of bands)lib.push([p,a,c]);
- return peaks.map(([pos,h])=>{let best=null,bd=1e9;for(const[p,a,c]of lib){const d=Math.abs(p-pos);if(d<bd){bd=d;best=[p,a,c];}}
-  return[pos,h,bd<=tol?best[1]:'unassigned',bd<=tol?best[2]:'—'];});}
+
+function assignments(mod,peaks){const tol={IR:45,"1H":.35,"13C":4,XRD:.35}[mod];const lib=[];
+ if(mod==="XRD"){for(const[c,bands]of Object.entries(REF_XRD))for(const[p]of bands)lib.push([p,c+" reflection",c]);}
+ else for(const[c,bands]of Object.entries(MODEL[mod].templates))for(const[p,a]of bands)lib.push([p,a,c]);
+ return peaks.map(([pos,h])=>{let best=null,bd=1e9;
+  for(const[p,a,c]of lib){const d=Math.abs(p-pos);if(d<bd){bd=d;best=[p,a,c];}}
+  return[pos,h,bd<=tol?best[1]:"unassigned",bd<=tol?best[2]:"—",bd<=tol?bd:null];});}
+
 function groups(mod,peaks){const has=(a,b)=>peaks.some(p=>p[0]>=a&&p[0]<=b);const g=[];
- if(mod==='IR'){if(has(3300,3450)&&has(3100,3250))g.push(['Primary amide –CONH₂','N–H doublet ~3369/3177 cm⁻¹']);
-  if(has(1630,1690))g.push(['Amide carbonyl','C=O ~1661 cm⁻¹ (Amide I)']);
-  if(has(1700,1760))g.push(['Ester/ketone/acid carbonyl','C=O 1700–1760 cm⁻¹']);
-  if(has(2200,2280))g.push(['Nitrile','C≡N ~2240 cm⁻¹']);
-  if(has(3200,3600)&&!has(3100,3250))g.push(['O–H / N–H','broad stretch 3200–3600 cm⁻¹']);
-  if(has(3000,3120))g.push(['Aromatic C–H','>3000 cm⁻¹']);
-  if(has(1450,1620))g.push(['Aromatic C=C','1450–1620 cm⁻¹']);
-  if(has(1000,1300))g.push(['C–O / C–N','1000–1300 cm⁻¹']);
-  if(has(650,900))g.push(['Substituted benzene','C–H out-of-plane 650–900 cm⁻¹']);}
- else if(mod==='1H'){if(has(7,9))g.push(['Aromatic protons','7–9 ppm']);if(has(5.5,7))g.push(['Amide NH₂ / alkene','5.5–7 ppm']);
-  if(has(3.3,4.5))g.push(['O–CH / N–CH','3.3–4.5 ppm']);if(has(10,13))g.push(['Carboxylic acid OH','10–13 ppm']);
-  if(has(0.7,2.8))g.push(['Aliphatic CH₃/CH₂','0.7–2.8 ppm']);}
- else if(mod==='13C'){if(has(160,185))g.push(['Amide/ester/acid carbonyl','160–185 ppm']);
-  if(has(190,220))g.push(['Ketone/aldehyde carbonyl','190–220 ppm']);
-  if(has(110,160))g.push(['Aromatic / alkene carbons','110–160 ppm']);
-  if(has(0,90))g.push(['sp³ aliphatic carbons','0–90 ppm']);else g.push(['No sp³ carbons','no signals 0–90 ppm']);}
- else{g.push(['Crystalline phase','sharp diffraction peaks']);if(peaks.length<=3)g.push(['Possibly amorphous / low crystallinity','few broad peaks']);}
- return g.length?g:[['No diagnostic group matched','check spectrum type / peak quality']];}
-function purity(mod,peaks){const a=assignments(mod,peaks);const tot=peaks.reduce((s,p)=>s+p[1],0)||1;
- const un=a.filter(x=>x[2]==='unassigned').reduce((s,x)=>s+x[1],0);
+ if(mod==="IR"){const nhDoublet=has(3300,3450)&&has(3100,3250),amideCO=has(1630,1690);
+  if(nhDoublet&&amideCO)g.push(["Primary amide –CONH₂","N–H doublet ~3369 / 3177 cm⁻¹ + amide C=O"]);
+  else if(nhDoublet)g.push(["N–H doublet (primary amide / amine)","bands ~3350 and ~3180 cm⁻¹; confirm with amide C=O 1630–1690 cm⁻¹"]);
+  if(amideCO)g.push([nhDoublet?"Amide carbonyl":"Carbonyl / C=C (1630–1690)","C=O ~1661 cm⁻¹ (Amide I) region"]);
+  if(has(1700,1760))g.push(["Ester / ketone / acid carbonyl","C=O 1700–1760 cm⁻¹"]);
+  if(has(2200,2280))g.push(["Nitrile","C≡N ~2240 cm⁻¹"]);
+  if(has(3200,3600)&&!has(3100,3250))g.push(["O–H / N–H","broad stretch 3200–3600 cm⁻¹"]);
+  if(has(3000,3120))g.push(["Aromatic / alkene C–H","stretch above 3000 cm⁻¹"]);
+  if(has(1560,1620)||has(1480,1520))g.push(["Aromatic C=C","ring bands ~1600 / ~1500 cm⁻¹"]);
+  if(has(1000,1300))g.push(["C–O / C–N","stretch 1000–1300 cm⁻¹"]);
+  if(has(650,900))g.push(["Substituted benzene","C–H out-of-plane 650–900 cm⁻¹"]);}
+ else if(mod==="1H"){if(has(7,9))g.push(["Aromatic protons","7–9 ppm"]);
+  if(has(5.5,7))g.push(["Amide NH₂ / alkene","5.5–7 ppm"]);
+  if(has(3.3,4.5))g.push(["O–CH / N–CH","3.3–4.5 ppm"]);
+  if(has(10,13))g.push(["Carboxylic acid OH","10–13 ppm"]);
+  if(has(0.7,2.8))g.push(["Aliphatic CH₃ / CH₂","0.7–2.8 ppm"]);}
+ else if(mod==="13C"){if(has(160,185))g.push(["Amide / ester / acid carbonyl","160–185 ppm"]);
+  if(has(190,220))g.push(["Ketone / aldehyde carbonyl","190–220 ppm"]);
+  if(has(110,160))g.push(["Aromatic / alkene carbons","110–160 ppm"]);
+  if(has(0,90))g.push(["sp³ aliphatic carbons","0–90 ppm"]);
+  else g.push(["No sp³ carbons","no signals in 0–90 ppm"]);}
+ else{g.push(["Crystalline phase","sharp diffraction peaks present"]);
+  if(peaks.length<=3)g.push(["Possibly amorphous / low crystallinity","only a few peaks detected"]);}
+ return g.length?g:[["No diagnostic group matched","check spectrum type / peak quality"]];}
+
+function purity(mod,peaks,topName){
+ const tot=peaks.reduce((s,p)=>s+Math.abs(p[1]),0)||1;
+ const ref=refLibrary(mod).find(r=>r.name===topName);
+ if(ref){const m=matchScore(mod,peaks,ref.peaks),obs=new Set(m.matched.map(x=>x.obs));
+  const share=peaks.filter(p=>obs.has(p[0])).reduce((s,p)=>s+Math.abs(p[1]),0)/tot;
+  return Math.max(5,Math.min(99,Math.round(100*share)));}
+ const a=assignments(mod,peaks);
+ const un=a.filter(x=>x[2]==="unassigned"||(topName&&x[3]!==topName)).reduce((s,x)=>s+Math.abs(x[1]),0);
  return Math.max(5,Math.min(99,Math.round(100*(1-un/tot))));}
-function draw(mod,peaks){const c=document.getElementById('cv');if(!c)return;const x=c.getContext('2d');
- c.width=c.clientWidth*2;c.height=560;const[lo,hi]=MODEL[mod].range;x.clearRect(0,0,c.width,c.height);
- x.strokeStyle='#0b5fff';x.lineWidth=3;x.beginPath();
- const pts=[...peaks].sort((a,b)=>a[0]-b[0]);
- for(const[pos,h]of pts){const px=40+(pos-lo)/(hi-lo)*(c.width-80),py=500-h*400;
-  x.moveTo(px,500);x.lineTo(px,py);x.fillStyle='#14213d';x.font='22px system-ui';x.fillText(pos,px-18,py-10);}
- x.stroke();x.fillStyle='#5b6b82';x.font='24px system-ui';x.fillText(mod+'  ('+MODEL[mod].unit+')',40,545);}
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function analyse(){const st=document.getElementById('status');st.textContent='Analysing…';
- let text=document.getElementById('data').value,doc='';
- const f=document.getElementById('file').files[0];
- if(f){const buf=await f.arrayBuffer();
-  if(f.name.toLowerCase().endsWith('.pptx'))doc=await unzipText(buf);
-  else if(f.name.toLowerCase().endsWith('.pdf'))doc=await pdfText(buf);
-  else text=new TextDecoder().decode(buf);}
- const q=document.getElementById('q').value||'Identify the compound';
- let mod=document.getElementById('mod').value;
- let peaks=text.trim()?parseNumbers(text,mod==='auto'?'IR':mod):[];
- if(doc){if(mod==='auto')mod=detectMod([[1000,1]],doc+' '+q);
-   const dp=docPeaks(doc,mod);if(dp.length>=2)peaks=dp;}
- if(mod==='auto')mod=detectMod(peaks.length?peaks:[[1000,1]],q);
- peaks=peaks.filter(p=>p[0]>=MODEL[mod].range[0]-1&&p[0]<=MODEL[mod].range[1]+1)
-            .sort((a,b)=>a[0]-b[0]).slice(0,60);
- if(!peaks.length){st.textContent='No peaks found. Paste peak data, upload CSV, or try a sample. (Scanned-image PDFs have no readable text — paste the peak values instead.)';return;}
- const it=intent(q),pred=predict(mod,peaks),asg=assignments(mod,peaks),grp=groups(mod,peaks),pur=purity(mod,peaks);
- last={mod,peaks,it,pred};
- let h=`<p class="small">Question: <b>${esc(q)}</b> · Spectrum: <b>${mod}</b> · ${peaks.length} peaks measured</p><canvas id="cv"></canvas>`;
- const peakTable=`<table><tr><th>Peak (${MODEL[mod].unit})</th><th>Height</th><th>Assignment</th></tr>${asg.map(a=>`<tr><td>${a[0]}</td><td>${(+a[1]).toFixed(2)}</td><td>${esc(a[2])}</td></tr>`).join('')}</table>`;
- if(it==='peaks'){h+=`<h3>Peaks only</h3>${peakTable}`;}
- else if(it==='groups'){h+=`<h3>Functional groups</h3><table><tr><th>Group</th><th>Evidence</th></tr>${grp.map(g=>`<tr><td><b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`).join('')}</table>`;}
- else if(it==='compound'){h+=`<p class="big">${esc(pred[0][0])} <span class="badge">${pred[0][1]}% model confidence</span></p>
-  <table><tr><th>Candidate</th><th>Confidence</th></tr>${pred.slice(0,4).map(p=>`<tr><td>${esc(p[0])}</td><td>${p[1]}%</td></tr>`).join('')}</table>
-  <p class="small">Trained-model identification from your measured peak pattern. Confirm with a second technique before reporting as final.</p>`;}
- else if(it==='structure'){h+=`<h3>Structure / fragments</h3><p class="big">${esc(pred[0][0])} <span class="badge">${pred[0][1]}%</span></p>
-  <table><tr><th>Fragment / group</th><th>Evidence</th></tr>${grp.map(g=>`<tr><td><b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`).join('')}</table>${peakTable}`;}
- else if(it==='purity'){h+=`<p class="big">Estimated purity ≈ ${pur}%</p><p class="small">From the share of peak intensity the model can assign to ${esc(pred[0][0])}. This is a screening estimate, not an assay — confirm by HPLC/qNMR/TGA as appropriate.</p>${peakTable}`;}
- else{h+=`<h3>Peak assignments</h3>${peakTable}`;}
- h+=`<div class="noprint"><p><b>Want this answer as a PDF?</b></p>
- <button onclick="window.print()">Yes — download 1–2 page PDF</button>
- <button class="ghost" onclick="this.parentElement.style.display='none'">No, just view here</button></div>`;
- const out=document.getElementById('out');out.innerHTML=h;out.style.display='block';
- draw(mod,peaks);st.textContent='Done — answered only your question.';
- out.scrollIntoView({behavior:'smooth'});}
+
+/* ---------- spectrum graph (canvas) ---------- */
+function draw(mod,peaks){const c=$("cv");if(!c||!c.getContext)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2),W=c.clientWidth||640,H=300;
+ c.width=W*dpr;c.height=H*dpr;
+ const x=c.getContext("2d");x.scale(dpr,dpr);
+ const[lo,hi]=MODEL[mod].range,meta=META[mod];
+ const L=52,R=16,T=34,B=42,pw=W-L-R,ph=H-T-B;
+ const px=v=>L+(v-lo)/(hi-lo)*pw, py=h=>T+ph-Math.min(h,1.08)/1.08*ph;
+ x.clearRect(0,0,W,H);
+ /* grid + y axis */
+ x.font="11px system-ui";x.textAlign="right";
+ for(let i=0;i<=4;i++){const gy=T+ph*i/4;
+  x.strokeStyle=i===4?"#c7d2ee":"#e7ecf9";x.lineWidth=1;
+  x.beginPath();x.moveTo(L,gy);x.lineTo(L+pw,gy);x.stroke();
+  x.fillStyle="#7a89ab";x.fillText((1-i/4).toFixed(2).replace(/0$/,""),L-7,gy+4);}
+ /* x ticks */
+ x.textAlign="center";
+ for(let i=0;i<=5;i++){const v=lo+(hi-lo)*i/5;
+  x.strokeStyle="#e7ecf9";x.beginPath();x.moveTo(px(v),T);x.lineTo(px(v),T+ph);x.stroke();
+  x.fillStyle="#7a89ab";x.fillText(fmt(mod,v),px(v),T+ph+18);}
+ x.fillStyle="#33436b";x.font="700 12px system-ui";
+ x.fillText(meta.label+"  ("+meta.unit+")",L+pw/2,H-6);
+ x.save();x.translate(14,T+ph/2);x.rotate(-Math.PI/2);x.fillText("relative intensity",0,0);x.restore();
+ /* smooth curve = sum of gaussians over measured peaks */
+ const sig=(hi-lo)/90,pts=[];
+ for(let i=0;i<=pw;i+=2){const v=lo+(hi-lo)*i/pw;let y=0;
+  for(const[pos,h]of peaks){const d=(v-pos)/sig;y+=h*Math.exp(-d*d/2);}
+  pts.push([L+i,py(Math.min(y,1.08))]);}
+ const grad=x.createLinearGradient(L,0,L+pw,0);grad.addColorStop(0,meta.c1);grad.addColorStop(1,meta.c2);
+ const fill=x.createLinearGradient(0,T,0,T+ph);
+ fill.addColorStop(0,meta.c1+"55");fill.addColorStop(1,meta.c2+"08");
+ x.beginPath();x.moveTo(pts[0][0],T+ph);
+ for(const p of pts)x.lineTo(p[0],p[1]);
+ x.lineTo(L+pw,T+ph);x.closePath();x.fillStyle=fill;x.fill();
+ x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));
+ x.strokeStyle=grad;x.lineWidth=2.6;x.lineJoin="round";x.stroke();
+ /* stems + dots + labels for the strongest peaks */
+ const sorted=[...peaks].sort((a,b)=>a[0]-b[0]);
+ x.textAlign="center";
+ for(const[pos,h]of sorted){
+  x.strokeStyle=meta.c1+"88";x.lineWidth=1.4;x.setLineDash([4,4]);
+  x.beginPath();x.moveTo(px(pos),T+ph);x.lineTo(px(pos),py(h));x.stroke();x.setLineDash([]);
+  x.beginPath();x.arc(px(pos),py(h),4,0,7);x.fillStyle="#fff";x.fill();
+  x.lineWidth=2.4;x.strokeStyle=meta.c1;x.stroke();}
+ const labelled=[...peaks].sort((a,b)=>b[1]-a[1]).slice(0,9);
+ x.font="700 11.5px system-ui";
+ for(const[pos,h]of labelled){
+  const t=fmt(mod,pos),tx=Math.max(L+22,Math.min(L+pw-22,px(pos))),ty=Math.max(16,py(h)-13);
+  x.fillStyle="rgba(255,255,255,.88)";
+  const w=x.measureText(t).width+10;
+  x.beginPath();if(x.roundRect)x.roundRect(tx-w/2,ty-11,w,16,8);else x.rect(tx-w/2,ty-11,w,16);x.fill();
+  x.fillStyle="#1d2a4d";x.fillText(t,tx,ty+1);}}
+
+
+/* ---------- reference database search-match + CIF ---------- */
+const REF_XRD={
+ "Quartz (SiO2)":[[20.86,.22],[26.64,1],[36.54,.12],[39.47,.12],[40.30,.08],[42.45,.10],[45.79,.12],[50.14,.16]],
+ "Calcite (CaCO3)":[[23.02,.12],[29.41,1],[35.97,.14],[39.41,.18],[43.16,.17],[47.12,.17],[47.50,.17],[48.51,.17]],
+ "Anatase (TiO2)":[[25.28,1],[37.80,.20],[48.05,.35],[53.89,.20],[55.06,.20],[62.69,.14]],
+ "Zincite (ZnO)":[[31.77,.57],[34.42,.44],[36.25,1],[47.54,.23],[56.60,.32],[62.86,.29],[66.38,.04],[67.96,.23],[69.10,.11]],
+ "Silicon (Si)":[[28.44,1],[47.30,.55],[56.12,.30],[69.13,.06],[76.38,.11]],
+ "Halite (NaCl)":[[27.37,.13],[31.70,1],[45.45,.55],[53.87,.15],[56.48,.15],[66.23,.06]],
+ "Hematite (Fe2O3)":[[24.14,.30],[33.15,1],[35.61,.70],[40.85,.20],[49.48,.40],[54.09,.45],[62.45,.30],[64.00,.30]],
+ "Periclase (MgO)":[[36.94,.52],[42.92,1],[62.30,.52],[74.69,.12],[78.63,.12]],
+ "Magnetite (Fe3O4)":[[30.10,.30],[35.42,1],[43.05,.20],[53.39,.10],[56.94,.30],[62.52,.40]],
+ "Rutile (TiO2)":[[27.45,1],[36.09,.50],[41.23,.25],[44.05,.10],[54.32,.60],[56.64,.20],[62.74,.20],[69.01,.20]],
+ "Corundum (Al2O3)":[[25.58,.75],[35.15,.90],[37.78,.45],[43.36,1],[52.55,.45],[57.50,.80],[66.52,.30],[68.21,.50]],
+ "Fluorite (CaF2)":[[28.28,1],[47.01,.55],[55.76,.35],[68.68,.12],[75.87,.15]]};
+const TOL={IR:25,"1H":0.15,"13C":2,XRD:0.30};
+function refLibrary(mod){
+ if(mod==="XRD")return Object.entries(REF_XRD).map(([n,pk])=>({name:n,peaks:pk,src:"embedded XRD phase reference (Cu Kα)"}));
+ return Object.entries(MODEL[mod].templates).filter(([,pk])=>pk.length)
+   .map(([n,pk])=>({name:n,peaks:pk.map(x=>[x[0],x[2]]),src:mod==="IR"?"NIST-based IR reference":"NMRShiftDB2-based NMR reference"}));}
+function matchScore(mod,peaks,ref){
+ const tol=TOL[mod],used=new Set();let matched=[],missing=[];
+ for(const r of ref){let best=-1,bd=1e9;
+  peaks.forEach((p,i)=>{const d=Math.abs(p[0]-r[0]);if(d<bd&&!used.has(i)){bd=d;best=i;}});
+  if(best>=0&&bd<=tol){used.add(best);matched.push({ref:r[0],obs:peaks[best][0],delta:peaks[best][0]-r[0]});}
+  else missing.push(r[0]);}
+ const w=ref.reduce((s,r)=>s+r[1],0)||1;
+ const mw=ref.filter(r=>matched.some(m=>m.ref===r[0])).reduce((s,r)=>s+r[1],0);
+ const recall=mw/w, precision=peaks.length?used.size/peaks.length:0;
+ const score=recall+precision?2*recall*precision/(recall+precision):0;
+ return{score:Math.round(score*100),recall:Math.round(recall*100),matched,missing,extra:peaks.length-used.size};}
+function databaseMatch(mod,peaks){
+ return refLibrary(mod).map(r=>({name:r.name,src:r.src,...matchScore(mod,peaks,r.peaks)}))
+   .sort((a,b)=>b.score-a.score);}
+function identify(mod,peaks,usedDocPeaks){
+ /* Compound identification: reference database search-match is primary whenever it
+    matches strongly (document peaks always; measured peaks at >=50% match score),
+    because the height-trained ML model alone misidentifies e.g. benzamide-like
+    1H/13C patterns and written document ranges. ML remains the fallback screening
+    answer when no reference matches strongly, and is always reported for honesty. */
+ const db=databaseMatch(mod,peaks),ml=predict(mod,peaks);
+ const useDb=usedDocPeaks||(db[0]&&db[0].score>=50);
+ return{pred:useDb?db.map(r=>[r.name,r.score]):ml,mlPred:ml,dbRows:db,source:useDb?"database":"model"};}
+function writtenPeaks(mod,peaks,asg){
+ const meta=META[mod];
+ let s="SpectraAI Analytics — written peak data ("+meta.label+")\n";
+ s+="Peak ("+meta.unit+")\t"+(mod==="XRD"?"d-spacing (Å)\t":"")+"Relative height\tAssignment\n";
+ asg.forEach(a=>{s+=fmt(mod,a[0])+"\t"+(mod==="XRD"?(1.5406/(2*Math.sin(a[0]*Math.PI/360))).toFixed(3)+"\t":"")+(+a[1]).toFixed(3)+"\t"+a[2]+"\n";});
+ return s;}
+/* CIF: cell + atoms + symmetry ops -> simulated powder peaks */
+const ATOMIC_Z={H:1,Li:3,Be:4,B:5,C:6,N:7,O:8,F:9,Na:11,Mg:12,Al:13,Si:14,P:15,S:16,Cl:17,K:19,Ca:20,Ti:22,V:23,Cr:24,Mn:25,Fe:26,Co:27,Ni:28,Cu:29,Zn:30,Br:35,Sr:38,Zr:40,Ba:56,Pb:82};
+function cifNum(text,tag){const m=text.match(new RegExp(tag+"\\s+([0-9.\\-]+)"));return m?parseFloat(m[1]):null;}
+function parseSymOp(op){ /* e.g. -x+1/2,y,-z -> [ [cx,cy,cz,c] x3 ] */
+ return op.split(",").map(part=>{const c=[0,0,0,0];
+  part.replace(/\s/g,"").replace(/([+-]?[^+-]+)/g,term=>{
+   const v=term.replace(/^\+/,"");
+   if(/x$/.test(v))c[0]+=v==="x"||v==="-x"?(v[0]==="-"?-1:1):parseFloat(v);
+   else if(/y$/.test(v))c[1]+=v==="y"||v==="-y"?(v[0]==="-"?-1:1):parseFloat(v);
+   else if(/z$/.test(v))c[2]+=v==="z"||v==="-z"?(v[0]==="-"?-1:1):parseFloat(v);
+   else if(v.includes("/")){const[a,b]=v.split("/");c[3]+=parseFloat(a)/parseFloat(b);}
+   else c[3]+=parseFloat(v)||0;return term;});return c;});}
+function parseCIF(text){
+ const cell={a:cifNum(text,"_cell_length_a"),b:cifNum(text,"_cell_length_b"),c:cifNum(text,"_cell_length_c"),
+  alpha:cifNum(text,"_cell_angle_alpha")??90,beta:cifNum(text,"_cell_angle_beta")??90,gamma:cifNum(text,"_cell_angle_gamma")??90};
+ if(!cell.a||!cell.b||!cell.c)throw new Error("CIF unit cell (_cell_length_a/b/c) not found");
+ const sg=(text.match(/_symmetry_space_group_name_H-M\s+'?([^'\n]+)'?/)||text.match(/_space_group_name_H-M_alt\s+'?([^'\n]+)'?/)||[])[1]||"";
+ const formula=(text.match(/_chemical_formula_sum\s+'?([^'\n]+)'?/)||[])[1]||"";
+ const lambda=cifNum(text,"_diffrn_radiation_wavelength")||1.5406;
+ const ops=[...text.matchAll(/_symmetry_equiv_pos_as_xyz\s*\n((?:\s*'[^']+'\s*\n?)+)/g)]
+   .flatMap(m=>[...m[1].matchAll(/'([^']+)'/g)].map(x=>parseSymOp(x[1])));
+ if(!ops.length)ops.push(parseSymOp("x,y,z"));
+ /* atom loop */
+ const atoms=[];const lines=text.split(/\n/);
+ for(let i=0;i<lines.length;i++){if(!/_atom_site_fract_x/.test(lines[i]))continue;
+  const heads=[];let j=i;
+  while(j>=0&&/_atom_site_/.test(lines[j]))j--;j++;
+  while(j<lines.length&&/_atom_site_/.test(lines[j])){heads.push(lines[j].trim());j++;}
+  const ix=h=>heads.findIndex(x=>x.includes(h));
+  const iT=ix("_atom_site_type_symbol"),iL=ix("_atom_site_label"),iX=ix("_atom_site_fract_x"),
+        iY=ix("_atom_site_fract_y"),iZ=ix("_atom_site_fract_z"),iO=ix("_atom_site_occupancy");
+  for(;j<lines.length;j++){const row=lines[j].trim().split(/\s+/);
+   if(row.length<heads.length||/^(loop_|_|data_|#)/.test(lines[j].trim()))break;
+   const el=((iT>=0?row[iT]:row[iL])||"").replace(/[^A-Za-z]/g,"").replace(/^([A-Z][a-z]?).*/,"$1");
+   const xyz=[row[iX],row[iY],row[iZ]].map(v=>parseFloat(String(v).replace(/\([^)]*\)/,"")));
+   if(xyz.every(isFinite))atoms.push({el,x:xyz[0],y:xyz[1],z:xyz[2],occ:iO>=0?parseFloat(row[iO])||1:1});}
+  break;}
+ /* expand symmetry, dedupe */
+ const expanded=[],seen=new Set();
+ for(const at of atoms)for(const op of ops){
+  const v=[at.x,at.y,at.z];
+  const w=op.map(r=>((r[0]*v[0]+r[1]*v[1]+r[2]*v[2]+r[3])%1+1)%1);
+  const key=at.el+w.map(x=>x.toFixed(3)).join(",");
+  if(!seen.has(key)){seen.add(key);expanded.push({el:at.el,x:w[0],y:w[1],z:w[2],occ:at.occ});}}
+ return{cell,sg:sg.trim(),formula:formula.trim(),lambda,atoms:expanded};}
+function simulateCIF(cif){
+ const{a,b,c,alpha,beta,gamma}=cif.cell,rad=Math.PI/180;
+ const ca=Math.cos(alpha*rad),cb=Math.cos(beta*rad),cg=Math.cos(gamma*rad),sg=Math.sin(gamma*rad);
+ const V=a*b*c*Math.sqrt(Math.max(1e-9,1-ca*ca-cb*cb-cg*cg+2*ca*cb*cg));
+ /* reciprocal metric tensor */
+ const D=[[a*a,a*b*cg,a*c*cb],[a*b*cg,b*b,b*c*ca],[a*c*cb,b*c*ca,c*c]];
+ const det=D[0][0]*(D[1][1]*D[2][2]-D[1][2]*D[2][1])-D[0][1]*(D[1][0]*D[2][2]-D[1][2]*D[2][0])+D[0][2]*(D[1][0]*D[2][1]-D[1][1]*D[2][0]);
+ const G=[[ (D[1][1]*D[2][2]-D[1][2]*D[2][1])/det, (D[0][2]*D[2][1]-D[0][1]*D[2][2])/det, (D[0][1]*D[1][2]-D[0][2]*D[1][1])/det],
+          [ (D[1][2]*D[2][0]-D[1][0]*D[2][2])/det, (D[0][0]*D[2][2]-D[0][2]*D[2][0])/det, (D[0][2]*D[1][0]-D[0][0]*D[1][2])/det],
+          [ (D[1][0]*D[2][1]-D[1][1]*D[2][0])/det, (D[0][1]*D[2][0]-D[0][0]*D[2][1])/det, (D[0][0]*D[1][1]-D[0][1]*D[1][0])/det]];
+ const peaks=[];const hmax=Math.ceil(a/0.9),kmax=Math.ceil(b/0.9),lmax=Math.ceil(c/0.9);
+ for(let h=-hmax;h<=hmax;h++)for(let k=-kmax;k<=kmax;k++)for(let l=-lmax;l<=lmax;l++){
+  if(!h&&!k&&!l)continue;
+  const q=h*h*G[0][0]+k*k*G[1][1]+l*l*G[2][2]+2*h*k*G[0][1]+2*h*l*G[0][2]+2*k*l*G[1][2];
+  if(q<=0)continue;const d=1/Math.sqrt(q);
+  const s=cif.lambda/(2*d);if(s>=1)continue;
+  const tt=2*Math.asin(s)/rad;if(tt<5||tt>80)continue;
+  let re=0,im=0;const stol=1/(2*d);
+  for(const at of cif.atoms){const Z=ATOMIC_Z[at.el]||8;
+   const f=Z*Math.exp(-8*stol*stol)*at.occ,ph=2*Math.PI*(h*at.x+k*at.y+l*at.z);
+   re+=f*Math.cos(ph);im+=f*Math.sin(ph);}
+  const inten=cif.atoms.length?(re*re+im*im):1;
+  peaks.push({tt,d,hkl:[h,k,l],inten});}
+ peaks.sort((x,y)=>x.tt-y.tt);
+ const merged=[];
+ for(const p of peaks){const lastP=merged[merged.length-1];
+  if(lastP&&Math.abs(p.tt-lastP[0])<0.08){lastP[1]+=p.inten;lastP[2].push(p.hkl.join(" "));}
+  else merged.push([p.tt,p.inten,[p.hkl.join(" ")],p.d]);}
+ const mx=Math.max(...merged.map(p=>p[1]),1e-9);
+ return{volume:V,peaks:merged.map(p=>[+p[0].toFixed(2),+(p[1]/mx).toFixed(3)])
+   .filter(p=>p[1]>=0.01).slice(0,80),
+  hkl:merged.filter(p=>p[1]/mx>=0.01).slice(0,80).map(p=>p[2][0])};}
+
+/* ---------- answer builders (question-specific only) ---------- */
+function peakTable(mod,asg,withAssign){
+ const meta=META[mod],mx=Math.max(...asg.map(a=>a[1]),.01);
+ let h="<table><thead><tr><th class='num'>Peak ("+meta.unit+")</th>"+(mod==="XRD"?"<th class='num'>d-spacing (Å)</th>":"")+"<th>Relative height</th>"+
+       (withAssign?"<th>Assignment</th><th class='num'>Match Δ</th>":"")+"</tr></thead><tbody>";
+ for(const a of asg){
+  h+="<tr><td class='num'><b>"+fmt(mod,a[0])+"</b></td>"+(mod==="XRD"?"<td class='num'>"+(1.5406/(2*Math.sin(a[0]*Math.PI/360))).toFixed(3)+"</td>":"")+
+     "<td><div class='ibar'><div class='track'><div class='fill' style='width:"+Math.round(a[1]/mx*100)+"%;background:"+meta.grad+"'></div></div><span>"+(+a[1]).toFixed(2)+"</span></div></td>"+
+     (withAssign?"<td>"+(a[2]==="unassigned"?"<span style='color:#be123c;font-weight:600'>unassigned</span>":esc(a[2]))+"</td><td class='num'>"+(a[4]==null?"—":fmt(mod,a[4]))+"</td>":"")+"</tr>";}
+ return h+"</tbody></table>";}
+
+function confBars(pred){const cols=["linear-gradient(90deg,#059669,#34d399)","linear-gradient(90deg,#0b5fff,#38bdf8)","linear-gradient(90deg,#9333ea,#e879f9)","linear-gradient(90deg,#d97706,#fbbf24)"];
+ return pred.slice(0,4).map((p,i)=>
+  "<div class='cbar'><span class='nm'>"+esc(p[0])+"</span><div class='track'><div class='fill' style='width:"+Math.max(p[1],1.5)+"%;background:"+cols[i]+"'></div></div><span class='pc'>"+p[1]+"%</span></div>").join("");}
+
+function groupCards(grp,mod){const cols=["#0d9488","#9333ea","#f43f5e","#0b5fff","#d97706","#0891b2","#ec4899","#059669","#7c3aed"];
+ return "<div class='gcards'>"+grp.map((g,i)=>
+  "<div class='gcard' style='border-left-color:"+cols[i%cols.length]+"'><b>"+esc(g[0])+"</b><span>Evidence: "+esc(g[1])+"</span></div>").join("")+"</div>";}
+
+function answerHTML(it,mod,peaks,pred,asg,grp,pur,cifInfo,idInfo){const docMethod=(idInfo&&idInfo.docMethod)||"",idSource=(idInfo&&idInfo.source)||(docMethod?"database":"model"),mlPred=idInfo&&idInfo.mlPred;
+ if(it==="match"){const rows=databaseMatch(mod,peaks);
+  let h="<h3>Reference database match — "+META[mod].label+"</h3>"+
+   "<p class='sub' style='margin-bottom:10px'>Search-match of your measured peaks against the embedded reference library (tolerance ±"+TOL[mod]+" "+META[mod].unit+"). Score combines matched reference peaks and unexplained measured peaks.</p>"+
+   "<table><thead><tr><th>Reference</th><th class='num'>Match score</th><th class='num'>Ref peaks found</th><th class='num'>Extra peaks</th></tr></thead><tbody>"+
+   rows.slice(0,6).map(r=>"<tr><td><b>"+esc(r.name)+"</b><br><small>"+esc(r.src)+"</small></td><td class='num'><b>"+r.score+"%</b></td><td class='num'>"+r.matched.length+"/"+(r.matched.length+r.missing.length)+"</td><td class='num'>"+r.extra+"</td></tr>").join("")+"</tbody></table>";
+  const top=rows[0];
+  if(top&&top.matched.length)h+="<h3 style='margin-top:16px'>Best match detail — "+esc(top.name)+"</h3>"+
+   "<table><thead><tr><th class='num'>Reference ("+META[mod].unit+")</th><th class='num'>Measured</th><th class='num'>Δ</th></tr></thead><tbody>"+
+   top.matched.map(m=>"<tr><td class='num'>"+fmt(mod,m.ref)+"</td><td class='num'>"+fmt(mod,m.obs)+"</td><td class='num'>"+(m.delta>=0?"+":"")+fmt(mod,m.delta)+"</td></tr>").join("")+"</tbody></table>"+
+   (top.missing.length?"<p class='sub' style='margin-top:8px'>Reference peaks not found: "+top.missing.map(x=>fmt(mod,x)).join(", ")+"</p>":"");
+  if(cifInfo){const cm=matchScore("XRD",peaks,cifInfo.sim.peaks);
+   h+="<h3 style='margin-top:16px'>Your CIF reference"+(cifInfo.formula?" — "+esc(cifInfo.formula):"")+"</h3>"+
+    "<p class='sub'>Cell a="+cifInfo.cell.a+" Å, b="+cifInfo.cell.b+" Å, c="+cifInfo.cell.c+" Å, α="+cifInfo.cell.alpha+"°, β="+cifInfo.cell.beta+"°, γ="+cifInfo.cell.gamma+"°"+(cifInfo.sg?", "+esc(cifInfo.sg):"")+", V="+cifInfo.sim.volume.toFixed(1)+" Å³, λ="+cifInfo.lambda+" Å. Simulated "+cifInfo.sim.peaks.length+" powder peaks; match vs your measured peaks: <b>"+cm.score+"%</b> ("+cm.matched.length+" matched, "+cm.missing.length+" simulated peaks not observed, "+cm.extra+" measured peaks unexplained).</p>"+
+    "<table><thead><tr><th class='num'>Simulated 2θ (°)</th><th>hkl</th><th class='num'>Rel. intensity</th></tr></thead><tbody>"+
+    cifInfo.sim.peaks.slice(0,25).map((p,i)=>"<tr><td class='num'>"+p[0].toFixed(2)+"</td><td>"+esc(cifInfo.sim.hkl[i]||"")+"</td><td class='num'>"+p[1].toFixed(2)+"</td></tr>").join("")+"</tbody></table>"+
+    "<div class='note'>CIF peak positions come from the unit cell (reliable); intensities are approximate (simple form factors). Confirm phase ID with Rietveld refinement / ICDD where available.</div>";}
+  else if(mod==="XRD")h+="<div class='note'>For stronger XRD phase confirmation, upload a CIF reference file (e.g. from the Crystallography Open Database) together with your measured 2θ peaks — SpectraAI will simulate its powder pattern and match it peak-by-peak.</div>";
+  return h;}
+ const meta=META[mod];
+ if(it==="peaks")return "<h3>Peaks only — "+peaks.length+" measured</h3>"+peakTable(mod,asg,false)+
+   "<h3 style='margin-top:16px'>Written peak data (text)</h3><pre class='peaktext'>"+esc(writtenPeaks(mod,peaks,asg))+"</pre>"+
+   "<p class='sub' style='margin-top:10px'>Copy or download this text below. Ask “assign every peak” or “which functional groups?” for interpretation.</p>";
+ if(it==="groups")return "<h3>Functional groups present</h3>"+groupCards(grp,mod);
+ if(it==="compound"){const top=idSource==="database"?databaseMatch(mod,peaks)[0]:null;
+  return "<p class='big'>"+esc(pred[0][0])+"<span class='conf'>"+pred[0][1]+(idSource==="database"?"% database match score":"% model confidence")+"</span></p>"+
+   "<p class='sub' style='margin-bottom:12px'>"+(idSource==="database"?
+    "Compound identification by <b>reference database search-match</b> of your "+(docMethod?"written ":"measured ")+meta.label+" peaks"+
+    (top?" ("+top.matched.length+" of "+(top.matched.length+top.missing.length)+" reference peaks matched)":"")+
+    (docMethod?". Written document peaks have unknown/equal heights, so the height-trained ML model is not used for this identification":
+     ". The reference match is strong, so it is used for identification"+(mlPred&&mlPred[0][0]!==pred[0][0]?" (ML model alone suggested "+esc(mlPred[0][0])+" "+mlPred[0][1]+"%)":""))+
+    ". Other candidates (database match score):":
+    "Trained-model identification from your measured "+meta.label+" peak pattern (no reference matched strongly). Other candidates:")+"</p>"+confBars(pred)+
+   "<div class='note'>Confirm with a second technique (e.g. another modality above) before reporting identification as final.</div>";}
+ if(it==="structure")return "<h3>Structure / fragments</h3><p class='big' style='font-size:24px'>"+esc(pred[0][0])+"<span class='conf'>"+pred[0][1]+"%"+(idSource==="database"?" database match":"")+"</span></p>"+
+   "<p class='sub' style='margin:4px 0 12px'>Fragments the measured peaks support:</p>"+groupCards(grp,mod)+
+   "<h3 style='margin-top:18px'>Peak-by-peak basis</h3>"+peakTable(mod,asg,true);
+ if(it==="purity"){if(docMethod)return "<h3>Estimated purity</h3><div class='note'>Purity cannot be estimated from written document peaks — heights are unknown/equal and the values may be diagnostic ranges, not one measured spectrum. Upload a measured peak list (CSV/XY) for a purity screening estimate. Identification from these peaks: <b>"+esc(pred[0][0])+"</b>.</div>";
+  const un=asg.filter(a=>a[2]==="unassigned").length;
+  return "<h3>Estimated purity</h3><div class='purity-wrap'>"+
+   "<div class='gauge' style='background:conic-gradient(#059669 0 "+pur+"%,#e8edf9 "+pur+"% 100%)'><div><b>"+pur+"%</b><span>estimated purity</span></div></div>"+
+   "<div style='flex:1;min-width:230px'><p class='sub' style='font-size:14.5px'>From the share of "+meta.label+" peak intensity the model can assign to <b>"+esc(pred[0][0])+"</b> ("+(peaks.length-un)+" of "+peaks.length+" peaks assigned"+(un?", "+un+" unassigned — possible impurity / solvent":"")+").</p>"+
+   "<div class='note'>Screening estimate, not an assay — confirm by HPLC, qNMR or TGA as appropriate.</div></div></div>"+
+   "<h3 style='margin-top:18px'>Peak basis</h3>"+peakTable(mod,asg,true);}
+ return "<h3>Peak assignments</h3>"+peakTable(mod,asg,true);}
+
+function summaryText(){if(!last)return"";
+ const{mod,peaks,it,pred,grp,pur,q,docMethod,idSource}=last;
+ let s="SpectraAI Analytics ("+META[mod].label+") — Q: "+q+"\n";
+ if(it==="peaks")s+="Peaks ("+META[mod].unit+"): "+peaks.map(p=>fmt(mod,p[0])).join(", ");
+ else if(it==="groups")s+="Functional groups: "+grp.map(g=>g[0]+" ("+g[1]+")").join("; ");
+ else if(it==="match"){const r=databaseMatch(mod,peaks)[0];
+  s+="Best reference match: "+r.name+" ("+r.score+"% score, "+r.matched.length+" peaks matched)";}
+ else if(it==="purity")s+=docMethod?"Purity: cannot estimate from written document peaks (heights unknown)":"Estimated purity ≈ "+pur+"% (screening estimate, main component: "+pred[0][0]+")";
+ else s+="Identification: "+pred[0][0]+" ("+pred[0][1]+(idSource==="database"?"% database match score"+(docMethod?", from written document peaks":""):"% model confidence")+")";
+ return s;}
+
+/* ---------- main analysis ---------- */
+async function analyse(){const st=$("status");
+ st.className="status";st.textContent="Analysing on your device…";
+ try{
+  let text=$("data").value,doc="",docMethod="",cifInfo=null;
+  const f=$("file").files[0];
+  if(f){const buf=await f.arrayBuffer(),name=f.name.toLowerCase();
+   const onStatus=m=>{st.textContent=m;};
+   if(name.endsWith(".pptx")){doc=await unzipText(buf);docMethod="PPTX slide text";}
+   else if(name.endsWith(".pdf")){const r=await pdfExtract(buf,onStatus);doc=r.text;docMethod=r.method;}
+   else if(/\.(png|jpe?g|webp|bmp)$/.test(name)){const r=await imageOCR(f,onStatus);doc=r.text;docMethod=r.method;}
+   else if(name.endsWith(".cif")){const cif=parseCIF(new TextDecoder().decode(buf));
+    cifInfo={...cif,sim:simulateCIF(cif)};}
+   else text=new TextDecoder().decode(buf);}
+  const q=$("q").value.trim()||"Identify the compound";
+  let mod=selectedMod;
+  let peaks=text.trim()?parseNumbers(text,mod==="auto"?"IR":mod):[];
+  let usedDocPeaks=false;
+  if(doc){if(mod==="auto")mod=detectMod([[1000,1]],(f?f.name+" ":"")+doc+" "+q);
+   const dp=docPeaks(doc,mod);if(dp.length>=2){peaks=dp;usedDocPeaks=true;}}
+  if(cifInfo){mod="XRD";if(!peaks.length)peaks=cifInfo.sim.peaks;}
+  if(mod==="auto")mod=detectMod(peaks.length?peaks:[[1000,1]],q);
+  peaks=peaks.filter(p=>p[0]>=MODEL[mod].range[0]-1&&p[0]<=MODEL[mod].range[1]+1)
+             .sort((a,b)=>a[0]-b[0]).slice(0,60);
+  const maxH=Math.max(...peaks.map(p=>Math.abs(p[1])),0);
+  if(maxH>1.5)peaks=peaks.map(p=>[p[0],Math.abs(p[1])/maxH]); /* heights on any scale -> relative */
+  if(!peaks.length){st.className="status err";
+   st.textContent="No written peak values found in that document"+(docMethod?" ("+docMethod+")":"")+
+    ". Paste the peak values, upload a CSV/XY, or try a sample.";return;}
+  const it=cifInfo&&!/peak/.test(q.toLowerCase())?"match":intent(q);
+  /* Document peaks are written values with unknown/equal heights: the height-trained
+     ML model misidentifies them (e.g. amide teaching ranges -> aromatic), so compound
+     identification for document peaks uses the reference database search-match instead.
+     Measured peak lists (CSV/XY/sample/pasted) keep the trained ML model. */
+  const idr=identify(mod,peaks,usedDocPeaks),pred=idr.pred,mlPred=idr.mlPred;
+  const asg=assignments(mod,peaks),grp=groups(mod,peaks),pur=purity(mod,peaks,pred[0][0]);
+  last={mod,peaks,it,pred,mlPred,idSource:idr.source,asg,grp,pur,q,cifInfo,docMethod:usedDocPeaks?docMethod:""};
+  const meta=META[mod],when=new Date().toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
+  $("printMeta").textContent="Nexora AI · "+meta.label+" · "+when+" · Question: "+q;
+  $("out").innerHTML=
+   "<div class='rep-head'><span class='badge' style='background:"+meta.grad+"'>"+meta.label+"</span>"+
+   "<span class='badge soft'>"+peaks.length+" peaks measured</span>"+
+   (docMethod?"<span class='badge soft'>source: "+esc(docMethod)+"</span>":"")+
+   "<span class='badge green'>✓ answered only your question</span></div>"+
+   "<p class='qline'>Question: <b>"+esc(q)+"</b></p>"+
+   "<canvas id='cv' role='img' aria-label='"+meta.label+" spectrum graph with "+peaks.length+" labelled peaks'></canvas>"+
+   "<div class='legend'><span><i style='background:"+meta.grad+"'></i>spectrum (from measured peaks)</span><span>○ measured peak</span><span>labels = strongest peaks ("+meta.unit+")</span></div>"+
+   (usedDocPeaks?"<div class='note'>Peaks were read from written values in the document ("+esc(docMethod)+
+    "), so heights are unknown/equal — compound identification therefore uses the reference <b>database search-match</b> "+
+    "(not the height-trained ML model) and remains screening. "+
+    "A measured peak list (CSV/XY) gives the trained model its proper input.</div>":"")+
+   "<div class='answer'>"+answerHTML(it,mod,peaks,pred,asg,grp,pur,cifInfo,{docMethod:usedDocPeaks?docMethod:"",source:idr.source,mlPred})+"</div>"+
+   "<div class='actions noprint'>"+
+    "<button type='button' class='btn' id='copyBtn'>⧉ Copy summary</button>"+
+    "<button type='button' class='btn' id='csvBtn'>⬇ Download peaks CSV</button>"+
+    "<button type='button' class='btn' id='txtBtn'>⬇ Written peaks TXT</button>"+
+    "<button type='button' class='btn' id='copyPeaksBtn'>⧉ Copy written peaks</button>"+
+   "</div>"+
+   "<div class='pdfask noprint' id='pdfAsk'><b>Want this answer as a PDF?</b><span class='sub'>A clean 1–2 page report, only if you choose it.</span><span class='sp'></span>"+
+    "<button type='button' class='btn primary' id='pdfYes'>Yes — download PDF</button>"+
+    "<button type='button' class='btn' id='pdfNo'>No, just view here</button></div>";
+  draw(mod,peaks);
+  $("pdfYes").onclick=()=>window.print();
+  $("pdfNo").onclick=()=>{$("pdfAsk").style.display="none";};
+  $("copyBtn").onclick=async e=>{try{await navigator.clipboard.writeText(summaryText());e.target.textContent="✓ Copied";}
+    catch(_){e.target.textContent="Copy not available";}};
+  $("txtBtn").onclick=()=>{const a=document.createElement("a");
+   a.href=URL.createObjectURL(new Blob([writtenPeaks(mod,peaks,asg)],{type:"text/plain"}));
+   a.download="spectraai-"+mod.toLowerCase()+"-written-peaks.txt";a.click();URL.revokeObjectURL(a.href);};
+  $("copyPeaksBtn").onclick=async e=>{try{await navigator.clipboard.writeText(writtenPeaks(mod,peaks,asg));e.target.textContent="✓ Copied";}
+    catch(_){e.target.textContent="Copy not available";}};
+  $("csvBtn").onclick=()=>{const csv="position_"+meta.unit.replace(/[^a-z0-9]+/gi,"")+",relative_height,assignment\n"+
+    asg.map(a=>a[0]+","+a[1]+",\""+a[2].replace(/"/g,'""')+"\"").join("\n");
+   const a=document.createElement("a");
+   a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+   a.download="spectraai-"+mod.toLowerCase()+"-peaks.csv";a.click();URL.revokeObjectURL(a.href);};
+  st.className="status ok";st.textContent="Done — answered only your question ("+meta.label+", "+peaks.length+" peaks).";
+  if(window.innerWidth<941)$("outCard").scrollIntoView({behavior:"smooth"});
+ }catch(err){st.className="status err";
+  st.textContent="Could not read that file ("+(err&&err.message?err.message:err)+"). Try CSV/TXT, or paste the peak values.";}}
+
+/* ---------- UI wiring ---------- */
+function setMod(m){selectedMod=m;
+ document.querySelectorAll("#mods .mod").forEach(b=>{
+  const on=b.dataset.m===m;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});}
+function setQ(t){$("q").value=t;
+ document.querySelectorAll("#qchips .chip").forEach(c=>c.classList.toggle("on",c.dataset.q===t));}
+function sample(m){setMod(m);
+ $("data").value=SAMPLES[m].map(p=>p.join(", ")).join("\n");
+ $("file").value="";$("fname").style.display="none";
+ const st=$("status");st.className="status ok";
+ st.textContent="Sample loaded: "+META[m].label+" — now press Analyse (or change the question first).";}
+if(typeof document!=="undefined"&&$("go")){
+ $("go").addEventListener("click",analyse);
+ document.querySelectorAll("#qchips .chip").forEach(c=>c.addEventListener("click",()=>setQ(c.dataset.q)));
+ $("q").addEventListener("input",()=>document.querySelectorAll("#qchips .chip").forEach(c=>c.classList.remove("on")));
+ document.querySelectorAll("#mods .mod").forEach(b=>b.addEventListener("click",()=>setMod(b.dataset.m)));
+ document.querySelectorAll("[data-sample]").forEach(b=>b.addEventListener("click",()=>sample(b.dataset.sample)));
+ const drop=$("drop"),file=$("file");
+ const showFile=()=>{const f=file.files[0],el=$("fname");
+  if(f){el.textContent="✓ "+f.name;el.style.display="inline-block";
+   $("status").className="status ok";$("status").textContent="File ready: "+f.name+" — press Analyse.";}
+  else el.style.display="none";};
+ drop.addEventListener("click",()=>file.click());
+ drop.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();file.click();}});
+ file.addEventListener("change",showFile);
+ ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+ ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+ drop.addEventListener("drop",e=>{const f=e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(f){try{file.files=e.dataTransfer.files;}catch(_){} showFile();}});
+ window.addEventListener("resize",()=>{if(last)draw(last.mod,last.peaks);});
+ setQ("Only find the peaks");
+}
 </script></body></html>

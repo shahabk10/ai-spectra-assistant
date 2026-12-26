@@ -30,7 +30,22 @@ SpectraAI Analytics **measures** them:
 
 ## Measured results
 
-### Trained model v2 — held-out accuracy (synthetic spectra)
+### Trained model v3 — held-out accuracy (real measured spectra)
+
+Trained on real public data: NIST Chemistry WebBook IR, NMRShiftDB2 experimental
+¹H/¹³C shifts, and opXRD experimental powder XRD (CC BY 4.0). Held-out spectra
+were never used in training; augmentation was training-only.
+
+| Modality | Real held-out accuracy | Classes |
+|---|---|---|
+| IR | **81.8%** (101 spectra, 22 held out) | primary amide, ketone, ester, alcohol, carboxylic acid, amine, nitrile, aromatic |
+| ¹H NMR | **36.4%** (2,298 spectra, 572 held out) | primary amide, ester, alcohol, ketone, carboxylic acid, amine, aromatic |
+| ¹³C NMR | **68.7%** (2,156 spectra, 536 held out) | primary amide, ester, ketone, alcohol, carboxylic acid, aromatic |
+| XRD | **37.4%** (796 patterns, 198 held out) | cubic, tetragonal, hexagonal, orthorhombic, monoclinic, trigonal/triclinic crystal systems |
+
+These are honest real-data screening numbers, not synthetic-demo numbers.
+Functional-group / crystal-system ID from peaks alone is hard on complex real
+samples; confirm with a second technique.
 
 | Modality | Held-out accuracy | Classes |
 |---|---|---|
@@ -97,6 +112,19 @@ python3 examples/analyse_one.py # analyse a single sample spectrum
 
 Or open `index.html` in a browser — no install, no server. Sample data:
 `examples/sample-nmr.csv`, `examples/sample-ir.csv`, `examples/sample-xrd.csv`.
+
+### Web frontend (SpectraAI Analytics)
+
+A single self-contained page (trained model weights embedded, zero
+dependencies, works offline): colourful gradient UI with a card per modality
+(IR / ¹H / ¹³C / XRD), drag-and-drop **PDF / PPTX / CSV / TXT** upload or
+pasted peak data, question chips (peaks only · functional groups · compound
+ID · structure · purity · assignments) so you get **only the answer you
+asked for**, a labelled canvas spectrum graph, results tables with intensity
+bars, confidence bars, a purity gauge, copy-summary / peaks-CSV export, and
+an **optional** clean 1–2 page PDF report (print) — offered after each
+analysis, never forced. All analysis runs locally in the browser; files are
+never uploaded.
 
 ## Project structure
 

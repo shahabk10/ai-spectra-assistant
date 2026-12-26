@@ -1,6 +1,50 @@
 {
   "IR": {
-    "heldout_accuracy": 0.9881,
+    "train_n": 79,
+    "test_n": 22,
+    "train_acc": 0.9747,
+    "heldout_real_acc": 0.8182,
+    "per_class": {
+      "Primary amide (benzamide-like)": {
+        "test_n": 3,
+        "acc": 0.667
+      },
+      "Ketone": {
+        "test_n": 3,
+        "acc": 1.0
+      },
+      "Ester": {
+        "test_n": 3,
+        "acc": 1.0
+      },
+      "Alcohol": {
+        "test_n": 3,
+        "acc": 1.0
+      },
+      "Carboxylic acid": {
+        "test_n": 2,
+        "acc": 1.0
+      },
+      "Amine": {
+        "test_n": 3,
+        "acc": 0.667
+      },
+      "Nitrile": {
+        "test_n": 2,
+        "acc": 0.5
+      },
+      "Aromatic hydrocarbon": {
+        "test_n": 3,
+        "acc": 0.667
+      }
+    },
+    "top_confusions": {
+      "Primary amide (benzamide-like) -> Ketone": 1,
+      "Amine -> Aromatic hydrocarbon": 1,
+      "Nitrile -> Aromatic hydrocarbon": 1,
+      "Aromatic hydrocarbon -> Amine": 1
+    },
+    "total_real_spectra": 101,
     "classes": [
       "Primary amide (benzamide-like)",
       "Ketone",
@@ -10,17 +54,52 @@
       "Amine",
       "Nitrile",
       "Aromatic hydrocarbon"
-    ],
-    "top_confusions": {
-      "Ester -> Ketone": 7,
-      "Carboxylic acid -> Ketone": 4,
-      "Primary amide (benzamide-like) -> Aromatic hydrocarbon": 2,
-      "Ester -> Alcohol": 2,
-      "Alcohol -> Nitrile": 1
-    }
+    ]
   },
   "1H": {
-    "heldout_accuracy": 0.9807,
+    "train_n": 1726,
+    "test_n": 572,
+    "train_acc": 0.434,
+    "heldout_real_acc": 0.3636,
+    "per_class": {
+      "Primary amide (benzamide-like)": {
+        "test_n": 96,
+        "acc": 0.198
+      },
+      "Ester": {
+        "test_n": 93,
+        "acc": 0.559
+      },
+      "Alcohol (ethanol-like)": {
+        "test_n": 89,
+        "acc": 0.416
+      },
+      "Ketone (acetone-like)": {
+        "test_n": 93,
+        "acc": 0.527
+      },
+      "Carboxylic acid": {
+        "test_n": 61,
+        "acc": 0.328
+      },
+      "Amine": {
+        "test_n": 96,
+        "acc": 0.292
+      },
+      "Aromatic hydrocarbon": {
+        "test_n": 44,
+        "acc": 0.068
+      }
+    },
+    "top_confusions": {
+      "Alcohol (ethanol-like) -> Ester": 27,
+      "Amine -> Alcohol (ethanol-like)": 22,
+      "Primary amide (benzamide-like) -> Ester": 21,
+      "Aromatic hydrocarbon -> Ketone (acetone-like)": 17,
+      "Primary amide (benzamide-like) -> Alcohol (ethanol-like)": 17,
+      "Ketone (acetone-like) -> Amine": 15
+    },
+    "total_real_spectra": 2298,
     "classes": [
       "Primary amide (benzamide-like)",
       "Ester",
@@ -29,17 +108,48 @@
       "Carboxylic acid",
       "Amine",
       "Aromatic hydrocarbon"
-    ],
-    "top_confusions": {
-      "Ester -> Ketone (acetone-like)": 9,
-      "Aromatic hydrocarbon -> Ketone (acetone-like)": 6,
-      "Amine -> Alcohol (ethanol-like)": 3,
-      "Alcohol (ethanol-like) -> Ketone (acetone-like)": 2,
-      "Alcohol (ethanol-like) -> Ester": 1
-    }
+    ]
   },
   "13C": {
-    "heldout_accuracy": 0.9808,
+    "train_n": 1620,
+    "test_n": 536,
+    "train_acc": 0.7198,
+    "heldout_real_acc": 0.6866,
+    "per_class": {
+      "Primary amide (benzamide-like)": {
+        "test_n": 96,
+        "acc": 0.448
+      },
+      "Ester": {
+        "test_n": 89,
+        "acc": 0.64
+      },
+      "Ketone": {
+        "test_n": 88,
+        "acc": 0.875
+      },
+      "Alcohol (ethanol-like)": {
+        "test_n": 87,
+        "acc": 0.805
+      },
+      "Carboxylic acid": {
+        "test_n": 94,
+        "acc": 0.596
+      },
+      "Aromatic hydrocarbon": {
+        "test_n": 82,
+        "acc": 0.793
+      }
+    },
+    "top_confusions": {
+      "Primary amide (benzamide-like) -> Carboxylic acid": 22,
+      "Primary amide (benzamide-like) -> Ester": 19,
+      "Carboxylic acid -> Ester": 16,
+      "Ester -> Primary amide (benzamide-like)": 14,
+      "Carboxylic acid -> Primary amide (benzamide-like)": 14,
+      "Ester -> Carboxylic acid": 12
+    },
+    "total_real_spectra": 2156,
     "classes": [
       "Primary amide (benzamide-like)",
       "Ester",
@@ -47,29 +157,62 @@
       "Alcohol (ethanol-like)",
       "Carboxylic acid",
       "Aromatic hydrocarbon"
-    ],
-    "top_confusions": {
-      "Aromatic hydrocarbon -> Primary amide (benzamide-like)": 13,
-      "Ester -> Alcohol (ethanol-like)": 5,
-      "Ester -> Carboxylic acid": 1,
-      "Alcohol (ethanol-like) -> Ketone": 1,
-      "Alcohol (ethanol-like) -> Ester": 1
-    }
+    ]
   },
   "XRD": {
-    "heldout_accuracy": 0.9958,
-    "classes": [
-      "Cubic oxide (spinel-like)",
-      "Layered hydroxide",
-      "FCC metal",
-      "Tetragonal oxide (anatase-like)",
-      "Hexagonal (wurtzite-like)",
-      "Monoclinic oxide"
-    ],
+    "train_n": 598,
+    "test_n": 198,
+    "train_acc": 0.5502,
+    "heldout_real_acc": 0.3737,
+    "per_class": {
+      "Cubic": {
+        "test_n": 31,
+        "acc": 0.355
+      },
+      "Tetragonal": {
+        "test_n": 40,
+        "acc": 0.3
+      },
+      "Hexagonal": {
+        "test_n": 31,
+        "acc": 0.484
+      },
+      "Orthorhombic": {
+        "test_n": 40,
+        "acc": 0.35
+      },
+      "Monoclinic": {
+        "test_n": 40,
+        "acc": 0.475
+      },
+      "Trigonal / triclinic": {
+        "test_n": 16,
+        "acc": 0.188
+      }
+    },
     "top_confusions": {
-      "Cubic oxide (spinel-like) -> Hexagonal (wurtzite-like)": 2,
-      "Monoclinic oxide -> Hexagonal (wurtzite-like)": 2,
-      "Monoclinic oxide -> Tetragonal oxide (anatase-like)": 1
-    }
-  }
+      "Orthorhombic -> Monoclinic": 15,
+      "Tetragonal -> Cubic": 9,
+      "Monoclinic -> Cubic": 9,
+      "Tetragonal -> Orthorhombic": 8,
+      "Cubic -> Tetragonal": 8,
+      "Tetragonal -> Hexagonal": 6
+    },
+    "total_real_spectra": 796,
+    "classes": [
+      "Cubic",
+      "Tetragonal",
+      "Hexagonal",
+      "Orthorhombic",
+      "Monoclinic",
+      "Trigonal / triclinic"
+    ]
+  },
+  "sources": {
+    "IR": "NIST Chemistry WebBook measured IR spectra (JCAMP-DX), 101 compounds labelled by primary functional group",
+    "1H": "NMRShiftDB2 experimental 1H shifts (open content licence), single-functional-group molecules, <=14 signals",
+    "13C": "NMRShiftDB2 experimental 13C shifts (open content licence), single-functional-group molecules, <=16 signals",
+    "XRD": "opXRD Open Experimental Powder XRD Database (Zenodo 15298026, CC BY 4.0), measured patterns, crystal system from labelled lattice, Cu-Ka normalised"
+  },
+  "note": "Held-out = real spectra never used in training. Augmentation (peak jitter/dropout) applied to training spectra only."
 }
